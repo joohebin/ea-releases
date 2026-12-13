@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>壹钧量化 · YIJUN QUANT</title>
+<style>
+:root{--ink:#1c2226;--muted:#66717a;--line:#e5e9ec;--teal:#0e6e6e;--gold:#a8782b;--paper:#fff;--bg:#f2f4f6;--soft:#f7f9fa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Malgun Gothic","Yu Gothic","Noto Sans JP",sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
+.page{max-width:780px;margin:0 auto;background:var(--paper);min-height:100vh;box-shadow:0 0 34px rgba(18,40,44,.06);padding-bottom:118px}
+a{color:var(--teal);text-decoration:none}
+img{max-width:100%}
+button{font-family:inherit}
+.langbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+.langbar-in{max-width:780px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.langbar .lab{font-size:11px;color:var(--muted);margin-right:2px}
+.langbar button{border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:16px;padding:5px 12px;font-size:12px;cursor:pointer}
+.langbar button.on{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:700}
+.nav{position:sticky;top:42px;z-index:39;background:#fff;border-bottom:1px solid var(--line)}
+.nav-in{max-width:780px;margin:0 auto;display:flex;overflow-x:auto;scrollbar-width:none}
+.nav-in::-webkit-scrollbar{display:none}
+.nav-in button{flex:0 0 auto;border:0;background:none;padding:10px 14px;font-size:13px;color:var(--muted);cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent}
+.nav-in button.on{color:var(--teal);font-weight:700;border-bottom-color:var(--teal)}
+.hero{padding:26px 20px 20px;text-align:center;background:linear-gradient(160deg,#f8fbfa 0%,#edf5f3 100%);border-top:4px solid var(--teal)}
+.brand{font-size:11px;letter-spacing:.26em;color:var(--gold);font-weight:700;margin-bottom:10px}
+.kicker{display:inline-block;font-size:12px;color:var(--teal);background:#e5f2f0;border-radius:20px;padding:4px 14px;margin-bottom:12px;font-weight:700}
+.hero h1{font-size:30px;line-height:1.3;margin:0 0 8px;letter-spacing:.03em}
+.hero .lead{color:var(--muted);font-size:13px;margin:0 auto;max-width:590px;line-height:1.7}
+.switcher{display:flex;gap:5px;background:#eaf0ef;border:1px solid var(--line);border-radius:12px;padding:5px;margin:12px 20px 2px;scroll-margin-top:94px;overflow-x:auto}
+.switcher button{flex:1 0 auto;min-width:82px;border:0;background:transparent;color:var(--muted);font-size:12px;font-weight:700;padding:8px 6px;border-radius:9px;cursor:pointer;line-height:1.25}
+.switcher button small{display:block;font-size:9px;font-weight:500;letter-spacing:.06em;opacity:.7;margin-top:2px}
+.switcher button.on{background:#fff;color:var(--teal);box-shadow:0 1px 5px rgba(0,0,0,.09)}
+.prod{padding:4px 20px 22px;scroll-margin-top:94px}
+.prod[hidden]{display:none!important}
+.prod-head{padding:16px 0 2px;border-top:1px solid var(--line);margin-top:8px}
+.prod-kicker{font-size:10px;letter-spacing:.16em;color:var(--gold);font-weight:700;margin-bottom:4px}
+.prod-title{font-size:24px;font-weight:800;margin:0 0 3px;line-height:1.35}
+.prod-tag{font-size:14px;color:var(--teal);font-weight:700;margin:0 0 8px}
+.prod-intro{font-size:13px;color:#48535b;margin:0 0 10px;line-height:1.7}
+h2{font-size:15px;margin:18px 0 8px;padding-left:9px;border-left:4px solid var(--teal);line-height:1.4}
+p{margin:6px 0;font-size:13px}
+ul,ol{margin:6px 0;padding-left:20px;font-size:13px}
+li{margin:3px 0}
+.bullets{display:grid;gap:5px;margin:8px 0}
+.bullet{background:var(--soft);border:1px solid var(--line);border-left:3px solid var(--teal);border-radius:6px;padding:7px 11px;font-size:12.5px;line-height:1.6}
+.bullet:nth-child(even){border-left-color:var(--gold)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:9px 0}
+.stat{background:#fbfcfd;border:1px solid var(--line);border-radius:7px;padding:8px 9px;min-width:0}
+.stat .k{font-size:10px;color:var(--muted);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat .v{font-size:15px;font-weight:800;color:var(--teal);display:block;line-height:1.35;word-break:break-word}
+.stat:nth-child(3n+2) .v{color:var(--gold)}
+figure{margin:11px 0 14px}
+figure img{width:100%;border-radius:8px;border:1px solid var(--line);background:#0d1519;display:block}
+figcaption{font-size:11px;color:var(--muted);margin-top:5px;line-height:1.6}
+.terms{font-size:10.5px;color:#7c878f;background:var(--soft);border-radius:6px;padding:6px 9px;margin-top:5px}
+.terms b{color:var(--teal)}
+.imgtx{background:#f4f8f7;border:1px solid #d9e8e5;border-radius:7px;margin:-8px 0 12px;padding:6px 10px}
+.imgtx summary{font-size:11px;font-weight:700;color:var(--teal);cursor:pointer}
+.imgtx ul{margin:6px 0 2px;padding-left:17px}
+.imgtx li{font-size:11px;line-height:1.65;color:#48535b;border-bottom:1px dashed #e3ece9;padding:2px 0}
+.imgtx li:last-child{border-bottom:0}
+.file{display:flex;align-items:center;gap:10px;background:#f6f8f9;border:1px solid var(--line);border-radius:7px;padding:8px 11px;margin:6px 0}
+.file .ico{width:36px;height:38px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:#fff;background:#9aa6b2;flex:0 0 auto;text-align:center;line-height:1.1}
+.file .ico.pdf{background:#e2574c}.file .ico.html{background:#3f7fc4}.file .ico.img{background:#2f9e6e}
+.file .meta{flex:1;min-width:0}
+.file .n{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.file .s{font-size:11px;color:var(--muted)}
+.file a{font-size:12px;color:var(--teal);border:1px solid var(--teal);border-radius:20px;padding:5px 11px;white-space:nowrap}
+.ea-group{margin:8px 0 4px}
+.ea-lang{font-size:12px;font-weight:700;color:var(--teal);margin:7px 0 4px}
+.note{font-size:11.5px;color:#8a6d3b;background:#fffaf0;border:1px solid #f0e2c4;border-radius:7px;padding:8px 11px;margin:8px 0;line-height:1.6}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.plan{border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:7px;padding:11px 12px;background:#fbfcfd}
+.plan.gold{border-top-color:var(--gold);background:#fffdf8}
+.plan .tag{font-size:11px;color:var(--teal);font-weight:700}
+.plan.gold .tag{color:var(--gold)}
+.plan .name{font-size:15px;font-weight:700;margin:2px 0 4px}
+.plan .price{font-size:20px;font-weight:800;color:var(--teal);margin:4px 0}
+.plan.gold .price{color:var(--gold)}
+.plan small{color:var(--muted);font-size:11px;display:block;line-height:1.55}
+.linkrow{display:flex;flex-wrap:wrap;gap:7px;margin:9px 0}
+.linkrow a{font-size:12px;border:1px solid var(--teal);border-radius:20px;padding:6px 13px;font-weight:700}
+.linkrow a.fill{background:var(--teal);color:#fff}
+.linkrow a.mtapp{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:#fff;min-width:190px}
+.linkrow a.mtapp img{width:170px;height:52px;object-fit:contain;display:block}
+.linkrow a.mtapp:hover{border-color:var(--teal)}
+.yt-wrap{position:relative;width:100%;margin:10px 0;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#000;border:1px solid var(--line)}
+.yt-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.atlas-intro{font-size:12px;color:var(--muted);margin:4px 0 9px}
+.atlas-tabs{display:flex;gap:5px;overflow-x:auto;padding-bottom:5px;margin-bottom:9px}
+.atlas-tabs button{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:20px;padding:5px 12px;font-size:12px;cursor:pointer;white-space:nowrap}
+.atlas-tabs button.on{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:700}
+.atlas-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.sc{background:#fff;border:1px solid var(--line);border-top:3px solid #9aa6b2;border-radius:7px;padding:8px 9px;cursor:pointer;min-width:0}
+.sc:hover{box-shadow:0 4px 16px rgba(0,0,0,.08)}
+.sc.tone-red{border-top-color:#cf5a52}.sc.tone-green{border-top-color:#2f9e6e}.sc.tone-yellow{border-top-color:#c99a2e}.sc.tone-blue{border-top-color:#3f7fc4}.sc.tone-orange{border-top-color:#d07736}
+.sc-top{display:flex;align-items:center;gap:5px}
+.sc-num{width:19px;height:19px;border-radius:50%;background:#f0f2f4;color:var(--muted);font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.sc-label{font-size:10px;color:var(--muted);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dot{width:7px;height:7px;border-radius:50%;flex:0 0 auto;background:#9aa6b2}
+.b-red{background:#cf5a52}.b-green{background:#2f9e6e}.b-yellow{background:#c99a2e}.b-blue{background:#3f7fc4}.b-orange{background:#d07736}
+.sc-title{font-size:12px;font-weight:700;margin:5px 0 4px;line-height:1.42;min-height:34px}
+.sc-verdict{display:inline-block;font-size:10px;font-weight:700;color:#fff;background:#7c878f;border-radius:12px;padding:1px 7px}
+.sc.tone-red .sc-verdict{background:#cf5a52}.sc.tone-green .sc-verdict{background:#2f9e6e}.sc.tone-yellow .sc-verdict{background:#c99a2e}.sc.tone-blue .sc-verdict{background:#3f7fc4}.sc.tone-orange .sc-verdict{background:#d07736}
+.sc-sub{font-size:10px;color:var(--muted);margin-top:3px;line-height:1.4}
+.sc-detail{display:none;margin-top:7px;border-top:1px dashed var(--line);padding-top:7px}
+.sc.open .sc-detail{display:block}.sc.open{grid-column:span 2}
+.sc-node{display:flex;align-items:center;gap:5px;font-size:10px;padding:2px 0}
+.sc-node .bar{width:3px;height:12px;border-radius:2px;flex:0 0 auto}
+.sc-node .k{color:var(--ink);font-weight:600;min-width:58px}
+.sc-node .v{color:var(--muted);flex:1}
+.sc-fact{display:flex;gap:5px;font-size:10px;padding:2px 0;border-bottom:1px dashed #eef0f2}
+.sc-fact b{color:var(--teal);min-width:52px;font-weight:600}
+.sc-fact span{color:var(--muted);flex:1}
+.sc-guard{font-size:10px;color:#8a6d3b;background:#fffaf0;border-radius:5px;padding:5px 7px;margin-top:6px;line-height:1.55}
+.qrs{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:9px 0}
+.qr{background:#fff;border:1px solid var(--line);border-radius:9px;padding:9px;text-align:center}
+.qr img{width:100%;max-width:180px;border-radius:5px;display:block;margin:0 auto}
+.qr .t{font-size:12px;font-weight:700;color:var(--teal);margin-top:6px}
+.qr .id{font-size:11px;color:var(--muted);word-break:break-all}
+.brokers{display:grid;gap:6px;margin:9px 0}
+.broker{display:flex;align-items:center;gap:10px;background:#f6f8f9;border:1px solid var(--line);border-radius:7px;padding:9px 11px;flex-wrap:wrap}
+.broker .bn{font-size:12px;font-weight:700;flex:1;min-width:120px}
+.broker code{font-size:11px;background:#eaf0ef;border-radius:4px;padding:2px 6px;color:var(--teal)}
+.broker a{font-size:12px;color:var(--teal);border:1px solid var(--teal);border-radius:20px;padding:5px 12px;white-space:nowrap}
+.disclaimer{font-size:11px;color:#8b939c;text-align:center;margin:22px 0 0;line-height:1.6}
+.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.97);border-top:1px solid var(--line);z-index:30;backdrop-filter:blur(8px)}
+.bar-in{max-width:780px;margin:0 auto;padding:10px 18px calc(10px + env(safe-area-inset-bottom));display:flex;gap:9px}
+.btn{flex:1;border:none;border-radius:26px;padding:12px 8px;font-size:14px;font-weight:700;cursor:pointer;text-align:center;display:block}
+.btn.outline{background:#fff;color:var(--teal);border:1px solid var(--teal)}
+.btn.fill{background:var(--teal);color:#fff}
+.mask{position:fixed;inset:0;background:rgba(15,25,28,.55);display:none;align-items:center;justify-content:center;z-index:60;padding:20px}
+.mask.on{display:flex}
+.modal{background:#fff;border-radius:14px;width:100%;max-width:400px;padding:22px}
+.modal h3{margin:0 0 6px;font-size:19px}
+.modal p{margin:0 0 12px;color:var(--muted);font-size:12px}
+.modal label{display:block;font-size:12px;margin:10px 0 5px;font-weight:600}
+.modal input{width:100%;border:1px solid #d7dde2;border-radius:8px;padding:10px 12px;font-size:14px;outline:none}
+.modal input:focus{border-color:var(--teal)}
+.modal .btn{margin-top:16px;width:100%;flex:none}
+.close{float:right;border:none;background:none;font-size:22px;line-height:1;cursor:pointer;color:#9aa3ac}
+.toast{position:fixed;left:50%;bottom:88px;transform:translateX(-50%);background:#1c2226;color:#fff;padding:10px 18px;border-radius:20px;font-size:13px;z-index:80;display:none;max-width:88vw;text-align:center}
+@media(max-width:560px){.hero h1{font-size:26px}.plans{grid-template-columns:1fr}.prod{padding:4px 14px 18px}.stats{grid-template-columns:repeat(2,1fr)}.atlas-grid{grid-template-columns:1fr 1fr}.switcher{margin:0 14px 2px}.hero{padding:20px 15px 14px}.qrs{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="langbar"><div class="langbar-in">
+<span class="lab" data-ui="langLabel">Language</span>
+<button data-lang="zh-CN" class="on">简中</button><button data-lang="zh-TW">繁中</button><button data-lang="ko">한국어</button><button data-lang="ja">日本語</button><button data-lang="en">English</button>
+</div></div>
+<div class="nav"><div class="nav-in" id="navIn"></div></div>
+
+<div class="page">
+<header class="hero">
+<div class="brand" data-ui="brand">YIJUN QUANT</div>
+<span class="kicker" data-ui="heroKicker">FULL AUTO · SEMI AUTO</span>
+<h1 data-ui="heroTitle">壹钧量化 · 交易辅助工具</h1>
+<p class="lead" data-ui="heroLead">七套工具，覆盖全自动执行、半自动风控与复制跟随。先看规则与风险边界，再决定合作方式。</p>
+</header>
+<div class="switcher" id="switcher"></div>
+<main id="products"></main>
+<section class="prod" id="secContact">
+<div class="prod-head">
+<div class="prod-kicker" data-ui="contactKicker">CONTACT &amp; BROKER</div>
+<h2 class="prod-title" data-ui="contactTitle">联系方式与开户链接</h2>
+<p class="prod-intro" data-ui="contactHint">扫码联系我本人；开户请使用下面的官方推广链接与邀请码。</p>
+</div>
+<h2 data-ui="qrTitle">我的联系方式</h2>
+<div class="qrs" id="qrs"></div>
+<h2 data-ui="brokerTitle">CG 券商推广链接</h2>
+<div class="brokers" id="brokers"></div>
+<p class="disclaimer" data-ui="disclaimer">交易有风险。历史表现不代表未来结果，程序化执行不构成收益承诺。请先理解规则、风控线与您自身承受能力。</p>
+</section>
+</div>
+
+<div class="bar"><div class="bar-in">
+<button class="btn outline" id="barDownload" data-ui="btnDownload">下载资料</button>
+<button class="btn fill" id="barContact" data-ui="btnContact">联系我</button>
+</div></div>
+
+<div class="mask" id="mask"><div class="modal">
+<button class="close" onclick="closeModal()">×</button>
+<h3 data-ui="mTitle">合作意向</h3>
+<p data-ui="mDesc">留下联系方式，我会尽快与您联系。</p>
+<label data-ui="mName">姓名</label><input id="fName" type="text">
+<label data-ui="mContact">手机 / 邮箱 / 社交账号</label><input id="fContact" type="text">
+<button class="btn fill" onclick="submitForm()" data-ui="mSubmit">提交</button>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script src="imgtext.js?v=9"></script>
+<script src="atlas.js?v=6"></script>
+<script>
+const UI={
+"zh-CN":{langLabel:"语言",brand:"YIJUN QUANT · 壹钧量化",heroKicker:"全自动 · 半自动 · 复制跟随",heroTitle:"壹钧量化 · 七套交易工具",heroLead:"从黄金挂单程序到多品种交叉盘、从一单一结组合到风险控制辅助，先看规则与风险边界，再决定合作方式。",navContact:"联系与开户",video:"视频教程",features:"核心特点",performance:"历史表现",figures:"图片与图表说明",files:"下载文件",how:"安装与设置",plans:"合作方式",mtTitle:"下载交易平台",terms:"图中文字对照",download:"下载",open:"打开",copy:"复制",copied:"已复制",contactKicker:"CONTACT & BROKER",contactTitle:"联系方式与开户链接",contactHint:"扫码联系我本人；开户请使用下面的官方推广链接与邀请码。",qrTitle:"我的联系方式",brokerTitle:"CG 券商推广链接",btnDownload:"用户注册链接",btnContact:"联系我",mTitle:"合作意向",mDesc:"留下联系方式，我会尽快与您联系。",mName:"姓名",mContact:"手机 / 邮箱 / 社交账号",mSubmit:"提交",mOk:"已收到，请同时扫码联系我",trial:"今日福利：申请 7 天试用版（MT4/MT5 皆可，优选 MT5），请联系我领取。",disclaimer:"交易有风险。历史表现不代表未来结果，程序化执行不构成收益承诺。请先理解规则、风控线与您自身承受能力。",atlasTitle:"情景图册 · 45 种通用示例",atlasIntro:"用相对价位表达，适用于不同时间与报价。",atlasFacts:"要点",atlasGuard:"成立条件与限制",atlasFileS:"情景图册"},
+"zh-TW":{langLabel:"語言",brand:"YIJUN QUANT · 壹鈞量化",heroKicker:"全自動 · 半自動 · 複製跟隨",heroTitle:"壹鈞量化 · 七套交易工具",heroLead:"從黃金掛單程式到多品種交叉盤、從單一平倉組合到風險控制輔助，先看規則與風險邊界，再決定合作方式。",navContact:"聯繫與開戶",video:"影片教學",features:"核心特點",performance:"歷史表現",figures:"圖片與圖表說明",files:"下載檔案",how:"安裝與設定",plans:"合作方式",mtTitle:"下載交易平台",terms:"圖中文字對照",download:"下載",open:"開啟",copy:"複製",copied:"已複製",contactKicker:"CONTACT & BROKER",contactTitle:"聯繫方式與開戶連結",contactHint:"掃碼聯繫我本人；開戶請使用下面的官方推廣連結與邀請碼。",qrTitle:"我的聯繫方式",brokerTitle:"CG 券商推廣連結",btnDownload:"用戶註冊連結",btnContact:"聯繫我",mTitle:"合作意向",mDesc:"留下聯繫方式，我會盡快與您聯繫。",mName:"姓名",mContact:"手機 / 郵箱 / 社交帳號",mSubmit:"提交",mOk:"已收到，請同時掃碼聯繫我",trial:"今日福利：申請 7 天試用版（MT4/MT5 皆可，優選 MT5），請聯繫我領取。",disclaimer:"交易有風險。歷史表現不代表未來結果，程式化執行不構成收益承諾。請先理解規則、風控線與您自身承受能力。",atlasTitle:"情境圖冊 · 45 種通用範例",atlasIntro:"以相對價位表達，適用於不同時間與報價。",atlasFacts:"要點",atlasGuard:"成立條件與限制",atlasFileS:"情境圖冊"},
+"ko":{langLabel:"언어",brand:"YIJUN QUANT · 일균 퀀트",heroKicker:"완전자동 · 반자동 · 복사 팔로우",heroTitle:"일균 퀀트 · 일곱 가지 트레이딩 도구",heroLead:"금리스트 대기 주문부터 멀티 통화 페어, 일일 단일 청산 조합, 리스크 관리 보조까지. 규칙과 리스크 경계를 먼저 확인한 뒤 협력 방식을 결정하세요.",navContact:"문의 · 개설",video:"영상 튜토리얼",features:"핵심 특징",performance:"과거 성과",figures:"이미지 · 차트 설명",files:"다운로드",how:"설치 및 설정",plans:"협력 방식",mtTitle:"거래 플랫폼 다운로드",terms:"이미지 용어 대조",download:"다운로드",open:"열기",copy:"복사",copied:"복사됨",contactKicker:"CONTACT & BROKER",contactTitle:"연락처 및 계좌 개설 링크",contactHint:"QR로 저에게 직접 연락하세요. 계좌 개설은 아래 공식 추천 링크와 초대 코드를 사용하세요.",qrTitle:"제 연락처",brokerTitle:"CG 증권 추천 링크",btnDownload:"회원가입 링크",btnContact:"연락하기",mTitle:"협력 문의",mDesc:"연락처를 남기시면 빠르게 회신드리겠습니다.",mName:"이름",mContact:"휴대폰 / 이메일 / SNS",mSubmit:"제출",mOk:"접수되었습니다. QR로도 연락해 주세요",trial:"오늘 혜택: 7일 체험판 신청(MT4/MT5 가능, MT5 권장). 문의 후 수령하세요.",disclaimer:"거래에는 위험이 있습니다. 과거 성과는 미래 결과를 보장하지 않으며, 프로그램 실행은 수익 약속이 아닙니다.",atlasTitle:"시나리오 아틀라스 · 45가지 예시",atlasIntro:"상대 가격으로 표현하여 다양한 시간과 호가에 적용됩니다.",atlasFacts:"핵심",atlasGuard:"성립 조건과 제한",atlasFileS:"시나리오 도감"},
+"ja":{langLabel:"言語",brand:"YIJUN QUANT · 壱鈞クアント",heroKicker:"完全自動 · 半自動 · コピーフォロー",heroTitle:"壱鈞クアント · 7つの取引ツール",heroLead:"ゴールドの指値プログラムから複数通貨ペア、ワンポジション決済の組み合わせ、リスク管理補助まで。規則とリスク境界を先に確認し、協業方法を決めてください。",navContact:"連絡 · 口座開設",video:"動画チュートリアル",features:"主な特徴",performance:"過去の実績",figures:"画像・チャートの説明",files:"ダウンロード",how:"インストール",plans:"協業プラン",mtTitle:"取引プラットフォームのダウンロード",terms:"図内用語の対訳",download:"ダウンロード",open:"開く",copy:"コピー",copied:"コピーしました",contactKicker:"CONTACT & BROKER",contactTitle:"連絡先と口座開設リンク",contactHint:"QRコードで私に直接連絡してください。口座開設は下記の公式紹介リンクと招待コードをご利用ください。",qrTitle:"私の連絡先",brokerTitle:"CG証券 紹介リンク",btnDownload:"口座登録リンク",btnContact:"連絡する",mTitle:"協業のお問い合わせ",mDesc:"連絡先を入力してください。折り返しご連絡します。",mName:"お名前",mContact:"電話 / メール / SNS",mSubmit:"送信",mOk:"受け付けました。QRからもご連絡ください",trial:"本日の特典：7日間トライアルを申請(MT4/MT5対応、MT5推奨)。連絡して受け取ってください。",disclaimer:"取引にはリスクがあります。過去の実績は将来の結果を保証せず、プログラム執行は収益約束ではありません。",atlasTitle:"シナリオ図鑑 · 45の汎用例",atlasIntro:"相対価格で表現し、異なる時間・相場に適用できます。",atlasFacts:"要点",atlasGuard:"成立条件と制限",atlasFileS:"シナリオ図鑑"},
+"en":{langLabel:"Language",brand:"YIJUN QUANT",heroKicker:"FULL AUTO · SEMI AUTO · COPY FOLLOW",heroTitle:"YIJUN QUANT · Seven Trading Tools",heroLead:"From gold pending-order programs and multi-currency baskets to one-trade-at-a-time systems and risk controls. Understand the rules and risk boundaries before choosing a plan.",navContact:"Contact & Broker",video:"Video tutorial",features:"Key features",performance:"Track record",figures:"Charts & captions",files:"Downloads",how:"Installation",plans:"Plans",mtTitle:"Download the terminal",terms:"Image glossary",download:"Download",open:"Open",copy:"Copy",copied:"Copied",contactKicker:"CONTACT & BROKER",contactTitle:"Contact & broker links",contactHint:"Scan a QR code to reach me directly. Use the official referral links and codes below to open an account.",qrTitle:"My contacts",brokerTitle:"CG broker referral links",btnDownload:"Sign-up link",btnContact:"Contact me",mTitle:"Partnership inquiry",mDesc:"Leave your contact details and I will get back to you.",mName:"Name",mContact:"Phone / email / social",mSubmit:"Submit",mOk:"Received — please also scan a QR code to contact me",trial:"Today's offer: apply for a 7-day trial (MT4/MT5, MT5 preferred). Contact me to claim it.",disclaimer:"Trading involves risk. Past performance does not guarantee future results and automated execution is not a promise of profit.",atlasTitle:"Scenario Atlas · 45 examples",atlasIntro:"Expressed in relative price terms so they apply across different sessions and quotes.",atlasFacts:"Key points",atlasGuard:"Conditions & limits",atlasFileS:"Scenario Atlas"}
+};
+
+const BROKERS=[
+{label:"推广链接 / Link",href:"https://user.cgfcn.net/signup/O9610235-a03",code:"O9610235-a03"}
+];
+const MT_LINKS=[
+{label:"MetaTrader 4",href:"https://github.com/joohebin/ea-releases/releases/download/mt-v1.0.0/mt4setup.exe",file:"mt4setup.exe",img:"assets/mt4_logo.png"},
+{label:"MetaTrader 5",href:"https://github.com/joohebin/ea-releases/releases/download/mt-v1.0.0/mt5setup.exe",file:"mt5setup.exe",img:"assets/mt5_logo.png"}
+];
+const CONTACTS=[
+{key:"telegram",label:"Telegram",id:"@UMIHAMA",img:"assets/contact_telegram.png"},
+{key:"qq",label:"QQ",id:"Kitokito · 2331767974",img:"assets/contact_qq.png"},
+{key:"kakao",label:"KakaoTalk",id:"joohebin",img:"assets/contact_kakao.png"},
+{key:"line",label:"LINE",id:"QR",img:"assets/contact_line.jpg"}
+];
+const CQ={"zh-CN":["telegram","qq","kakao","line"],"zh-TW":["telegram","qq","kakao","line"],"ko":["kakao","line","telegram"],"ja":["line","telegram","kakao"],"en":["telegram","line","kakao"]};
+
+/* YouTube 教程视频链接：prodId -> {lang: videoId}。
+   尚未上传/未公开的产品×语言留空，回填时在此补 videoId 即可。
+   值可为单个视频号（字符串），也可为多条视频号（数组，用于百万引擎双播放框）。
+   私密草稿不计入；公开后再回填。 */
+const YT_LINKS={
+"xau":{"zh-CN":"2DazmY_lr5U","zh-TW":"mKon-C5Hz_M","ja":"UpfD1z_Px50","en":"VVBnkAlOAJY","ko":"4gCTYLlP-vQ"},
+"cross":{"zh-CN":"C-OlALHuwZs","zh-TW":"tHEfzc4BQt0","ja":"T1VBDFRXrhs","en":"LJmeUYpe9kk","ko":"3YlSQFQPEFk"},
+"nichao":{"zh-CN":"SVRuFr65Xtk","zh-TW":"-6UL6u7lWo8","ja":"TRnndcLD_l8","en":"CzA-9lHlCaQ","ko":"qhzfP9HVaTw"},
+"bullet":{"zh-CN":"YQBzMLvn_NE","zh-TW":"NYoe3c2P4EE","ja":"CvxEMnHix4E","en":"ZA3ucITLMdE","ko":"Jw2MXiyF07E"},
+"me":{"zh-CN":["q6ZG63dl6p0"],"zh-TW":["jAkn9PwyqAw","PV6HGSywCss"],"ja":["IGbWwfSW8UU","AX1T9YywHDU"],"en":["BILg0f_jcS0","J57shTjckvk"],"ko":["j4Nbn1DHWQA","QYwxdbl7kiY","5PwjYLKcz5M"]},
+"grid":{"zh-CN":"G-PqiHRzHgQ","zh-TW":"_aodfz4qlGQ","ja":"04Rp3jmnYFo","en":"ovSOcEnLZ3s","ko":"fg-UbqWgqhY"},
+"review":{"zh-CN":"E_2d0J8uB0Q"}
+};
+
+const P=[
+{
+id:"xau",code:"XAUUSD SWING BREAKOUT",ea:true,files:[
+{n:"壹钧摆动突破_授权版.ex5",s:"MT5 · EA",href:"https://github.com/joohebin/ea-releases/releases/download/xau-v1.0.0/YIJUN_XAUUSD_SwingBreakout.ex5"},
+{n:"壹钧摆动突破_授权版.ex4",s:"MT4 · EA",href:"https://github.com/joohebin/ea-releases/releases/download/xau-v1.0.0/YIJUN_XAUUSD_SwingBreakout.ex4"}],
+figs:["assets/xau_report.jpg","assets/xau_equity.jpg","assets/xau_ui.jpg"],
+download:"https://github.com/joohebin/ea-releases/releases/download/xau-v1.0.0/YIJUN_XAUUSD_SwingBreakout.ex4",
+t:{
+"zh-CN":{name:"XAUUSD 摆动突破",tag:"挂单型全自动 · 56 个月 PF 1.66",intro:"黄金专属挂单程序。单张止损约 $45（每 0.01 手），到保本触发价后自动挪止损；挂单自带到期时间，到期自动失效。单子胜率 71%，5 个年份全部盈利，全程不用盯盘。",bullets:["挂单型全自动，56 个月 PF 1.66","单张止损约 $45 / 0.01 手，保本后自动挪止损","挂单自带到期时间，到期自动失效","单子胜率 71%，5 个年份全部盈利","持仓最长 7.5 天，中位数 57 分钟，不用盯盘"],stats:[["本金","$10,000"],["净盈利","$130,771.23"],["最大净值回撤","25.20%"],["回测区间","2022.03.08–2026.11.05"],["数据质量","100% 真实 ticks"],["总成交","5,076"]],how:["挂在 XAUUSD 图表。","填写授权码（16 位，一账号一码，必填）。","每张手数默认 0.01，同一位置最多 8 张一起成交；面板缩放 100%。","MT4 放 ex4，MT5 放 ex5 到 MQL4/MQL5 → Experts，启用算法交易。"],plans:[{tag:"今日福利",name:"7 天试用版",price:"免费申请",note:"MT4 / MT5 皆可，优选 MT5。请扫码联系我领取。"},{tag:"正式授权",name:"软件授权",price:"咨询报价",note:"按周期授权，含授权码与安装指导。"}],note:"回测报告中 130,771.23 为「总净盈利」；页面按「本金 10,000 · 净盈利 130,771.23」表述。",caps:["MT4 回测报告：初始入金、总净盈利、PF、最大净值亏损。","累计净值曲线。","EA 面板：授权到期、持仓/挂单、风险预览。"],gloss:["初始入金=本金","总净盈利=净收益","最大净值亏损=最大回撤","预付款维持率=保证金水平"]},
+"zh-TW":{name:"XAUUSD 擺動突破",tag:"掛單型全自動 · 56 個月 PF 1.66",intro:"黃金專屬掛單程式。單張停損約 $45（每 0.01 手），到保本觸發價後自動挪停損；掛單自帶到期時間，到期自動失效。勝率 71%，5 個年份全部獲利，全程不用盯盤。",bullets:["掛單型全自動，56 個月 PF 1.66","單張停損約 $45 / 0.01 手，保本後自動挪停損","掛單自帶到期時間，到期自動失效","勝率 71%，5 個年份全部獲利","最長持倉 7.5 天，中位數 57 分鐘"],stats:[["本金","$10,000"],["淨獲利","$130,771.23"],["最大淨值回撤","25.20%"],["區間","2022.03.08–2026.11.05"],["數據","100% 真實 ticks"],["總成交","5,076"]],how:["掛在 XAUUSD 圖表。","填寫授權碼（16 位，一帳號一碼）。","每張手數預設 0.01，同價最多 8 張；面板縮放 100%。","MT4 用 ex4，MT5 用 ex5，放進 Experts 並啟用演算法交易。"],plans:[{tag:"今日福利",name:"7 天試用版",price:"免費申請",note:"MT4 / MT5 皆可，優選 MT5。請掃碼聯繫我領取。"},{tag:"正式授權",name:"軟體授權",price:"諮詢報價",note:"含授權碼與安裝指導。"}],note:"報告中 130,771.23 為總淨獲利。",caps:["MT4 回測報告。","累計淨值曲線。","EA 面板與風險預覽。"],gloss:["初始入金=本金","總淨獲利=淨收益","最大淨值虧損=最大回撤"]},
+"ko":{name:"XAUUSD 스윙 브레이크아웃",tag:"대기주문 완전자동 · 56개월 PF 1.66",intro:"골드 전용 대기주문 프로그램. 0.01랏당 단일 손절 약 $45, 손익분기 가격에 도달하면 자동으로 손절을 이동합니다. 주문에는 만료 시간이 있어 만료 시 자동 무효화됩니다. 승률 71%, 5개 연도 모두 수익, 전 과정 모니터링 불필요.",bullets:["대기주문 완전자동, 56개월 PF 1.66","0.01랏당 손절 약 $45, 본전 도달 후 자동 이동","주문 만료 시간 내장, 만료 시 자동 취소","승률 71%, 5개 연도 모두 수익","최대 보유 7.5일, 중앙값 57분"],stats:[["원금","$10,000"],["순수익","$130,771.23"],["최대 NV 드로다운","25.20%"],["기간","2022.03.08–2026.11.05"],["데이터","100% 실제 틱"],["총 체결","5,076"]],how:["XAUUSD 차트에 부착합니다.","인증 코드 16자리를 입력합니다(계정당 1개).","랏 기본값 0.01, 같은 가격에 최대 8장, 패널 확대 100%.","MT4는 ex4, MT5는 ex5를 Experts에 넣고 알고리즘 거래를 켭니다."],plans:[{tag:"오늘 혜택",name:"7일 체험판",price:"무료 신청",note:"MT4/MT5 모두 가능, MT5 권장. QR로 문의해 수령하세요."},{tag:"정식 라이선스",name:"소프트웨어 라이선스",price:"문의",note:"인증 코드와 설치 안내 포함."}],note:"보고서의 130,771.23은 총 순수익입니다.",caps:["MT4 백테스트 보고서.","누적 자산 곡선.","EA 패널과 리스크 미리보기."],gloss:["초기 입금=원금","총 순수익=순이익","최대 자산 손실=최대 낙폭"]},
+"ja":{name:"XAUUSD スイングブレイクアウト",tag:"指値注文の完全自動 · 56か月 PF 1.66",intro:"ゴールド専用の指値プログラム。0.01ロットごとの単一損切りは約 $45。損益分岐価格に達すると自動で損切りを移動します。注文には有効期限があり、期限切れで自動失効。勝率71%、5年すべて黒字、監視不要です。",bullets:["指値注文の完全自動、56か月 PF 1.66","0.01ロットあたり損切り約 $45、本線到達後自動移動","注文に有効期限、期限切れで自動失効","勝率71%、5年すべて黒字","最長保有7.5日、中央値57分"],stats:[["元本","$10,000"],["純利益","$130,771.23"],["最大DD","25.20%"],["期間","2022.03.08–2026.11.05"],["データ","100% 実ティック"],["約定数","5,076"]],how:["XAUUSDチャートにアタッチします。","認証コード16桁を入力(口座ごとに1つ)。","ロット初期値0.01、同価格最大8枚、パネル拡大100%。","MT4はex4、MT5はex5をExpertsへ入れ、アルゴリズム取引を有効化。"],plans:[{tag:"本日の特典",name:"7日間トライアル",price:"無料申請",note:"MT4/MT5対応、MT5推奨。QRから連絡して受け取ってください。"},{tag:"正式ライセンス",name:"ソフトライセンス",price:"お問い合わせ",note:"認証コードと設置案内を含みます。"}],note:"レポートの130,771.23は総純利益です。",caps:["MT4バックテストレポート.","累計資産曲線.","EAパネルとリスクプレビュー."],gloss:["初期入金=元本","総純利益=純益","最大資産損失=最大DD"]},
+"en":{name:"XAUUSD Swing Breakout",tag:"Pending-order auto · 56 months PF 1.66",intro:"A gold-only pending-order program. Around $45 stop per 0.01 lot, auto-trailing to breakeven once triggered. Orders carry an expiry and expire automatically. 71% win rate, profitable in all five years, no screen-watching required.",bullets:["Fully automated pending orders, 56 months PF 1.66","~$45 stop per 0.01 lot, trailing to breakeven","Built-in order expiry with auto cancellation","71% win rate, profitable in all five years","Max hold 7.5 days, median 57 minutes"],stats:[["Starting balance","$10,000"],["Net profit","$130,771.23"],["Max equity DD","25.20%"],["Period","2022.03.08–2026.11.05"],["Data","100% real ticks"],["Total trades","5,076"]],how:["Attach to an XAUUSD chart.","Enter the 16-digit licence code (one per account).","Default 0.01 lot, up to 8 orders at one price; panel zoom 100%.","Use ex4 for MT4 or ex5 for MT5 in MQL4/MQL5 → Experts, then enable algo trading."],plans:[{tag:"Today's offer",name:"7-day trial",price:"Free to apply",note:"MT4 or MT5, MT5 preferred. Scan a QR to claim."},{tag:"Full licence",name:"Software licence",price:"Enquire",note:"Includes licence code and setup guidance."}],note:"The report figure 130,771.23 is total net profit, not ending balance.",caps:["MT4 backtest report.","Cumulative equity curve.","EA panel with risk preview."],gloss:["Initial deposit=starting balance","Total net profit=net gain","Max equity drawdown=max DD"]}
+}
+},
+{
+id:"cross",code:"MULTI-CURRENCY BASKET",ea:true,files:[],
+eaGroups:[
+{key:"audcad",langName:{"zh-CN":"AUDCAD 网格 C2","zh-TW":"AUDCAD 網格 C2","ko":"AUDCAD 그리드 C2","ja":"AUDCAD グリッド C2","en":"AUDCAD Grid C2"},files:[
+{n:"AUDCAD网格C2_授权版.ex5",s:"MT5 · EA",href:"https://github.com/joohebin/ea-releases/releases/download/cross-v1.0.0/YIJUN_CrossBasket_AUDCAD_C2.ex5"},
+{n:"AUDCAD网格C2_授权版.ex4",s:"MT4 · EA",href:"https://github.com/joohebin/ea-releases/releases/download/cross-v1.0.0/YIJUN_CrossBasket_AUDCAD_C2.ex4"}]},
+{key:"usdjpy",langName:{"zh-CN":"USDJPY 摆动突破","zh-TW":"USDJPY 擺動突破","ko":"USDJPY 스윙 돌파","ja":"USDJPY スイング突破","en":"USDJPY Swing"},files:[
+{n:"壹钧摆动突破_USDJPY_语言自适应.ex5",s:"MT5 · EA",href:"https://github.com/joohebin/ea-releases/releases/download/cross-v1.0.0/YIJUN_CrossBasket_USDJPY_Swing.ex5"},
+{n:"壹钧摆动突破_USDJPY_语言自适应.ex4",s:"MT4 · EA",href:"https://github.com/joohebin/ea-releases/releases/download/cross-v1.0.0/YIJUN_CrossBasket_USDJPY_Swing.ex4"}]}
+],
+figs:["assets/cross_backtest.jpg","assets/cross_report.jpg","assets/cross_equity.jpg","assets/cross_pricing.png"],
+download:"https://github.com/joohebin/ea-releases/releases/download/cross-v1.0.0/YIJUN_CrossBasket_AUDCAD_C2.ex4",
+t:{
+"zh-CN":{name:"多币种交叉盘",tag:"AUDCAD 网格 C2 与 USDJPY 摆动突破",intro:"多币种交叉盘组合，含 AUDCAD 网格篮子 C2 与 USDJPY 摆动突破两套程序。每单带止盈止损，无网格、马丁、抗单，不过夜。",bullets:["AUDCAD 网格篮子 C2 与 USDJPY 摆动突破","每单带止盈止损，统一风控底线","大小体量账户都适用","无网格 · 无马丁 · 无抗单 · 不隔夜"],stats:[["本金","$2,000"],["净盈利","$12,580.02"],["PF","2.43"],["最大净值亏损","9.71%"],["周期","56 个月"],["预付款维持率","602.04%"]],how:["把 ex5 放 MT5、ex4 放 MT4 的 MQL4/MQL5 → Experts。","在 AUDCAD 或 USDJPY 图表加载 EA，启用算法交易。","填授权码（16 位，一账号一码）。","每单手数默认 0.01，面板缩放默认 110，其余保持默认。"],plans:[{tag:"软件授权",name:"月度 / 季度 / 年度",price:"$299 / $899 / $2,399",note:"对应 1 个月 / 1 季度 / 1 年，按周期授权。"},{tag:"复制跟随",name:"新注册账户",price:"3 / 7",note:"需先通过风险认知与适配评估。"}],note:"风控底线：无网格、无马丁、无抗单、不隔夜、每单硬止损。",eaTitle:"下载程序",eaMeta:"版本 v1.0.0 · 更新 2026-12-13 · 适用 MT4 / MT5",eaSource:"仅提供编译后的程序文件，不提供源码。",eaRisk:"风险提示：交易 EA 不保证盈利，请先在模拟账户测试，所有交易风险由您自行承担。",caps:["信号账户回测统计与资金曲线。","MT4 回测报告。","净值曲线。","合作路径与价格海报。"],gloss:["总盈利=净收益","盈利因子=PF","已平仓最深回撤=最大回撤","量化模型=EA程序"]},
+"zh-TW":{name:"多幣種交叉盤",tag:"AUDCAD 網格 C2 與 USDJPY 擺動突破",intro:"多幣種交叉盤組合，含 AUDCAD 網格籃子 C2 與 USDJPY 擺動突破兩套程式。每單帶止盈止損，無網格、馬丁、抗單，不過夜。",bullets:["AUDCAD 網格籃子 C2 與 USDJPY 擺動突破","每單帶止盈止損，統一風控底線","大小體量帳號皆適用","無網格 · 無馬丁 · 無抗單 · 不隔夜"],stats:[["本金","$2,000"],["淨獲利","$12,580.02"],["PF","2.43"],["最大淨值虧損","9.71%"],["週期","56 個月"],["保證金水準","602.04%"]],how:["ex5 放 MT5，ex4 放 MT4 的 Experts。","在 AUDCAD 或 USDJPY 圖表掛載 EA，啟用演算法交易。","填寫 16 位授權碼。","手數預設 0.01，面板縮放 110，其餘預設。"],plans:[{tag:"軟體授權",name:"月 / 季 / 年",price:"$299 / $899 / $2,399",note:"依週期授權。"},{tag:"複製跟隨",name:"新註冊帳戶",price:"3 / 7",note:"需先通過風險認知與適配評估。"}],note:"風控底線：無網格、無馬丁、無抗單、不隔夜、每單硬停損。",eaTitle:"下載程式",eaMeta:"版本 v1.0.0 · 更新 2026-12-13 · 適用 MT4 / MT5",eaSource:"僅提供編譯後的程式檔案，不提供原始碼。",eaRisk:"風險提示：交易 EA 不保證盈利，請先在模擬帳戶測試，所有交易風險由您自行承擔。",caps:["回測統計與資金曲線。","MT4 報告。","淨值曲線。","合作路徑與價格。"],gloss:["總盈利=淨收益","盈利因子=PF","最大回撤=最大虧損"]},
+"ko":{name:"멀티 통화 크로스바스켓",tag:"AUDCAD 그리드 C2와 USDJPY 스윙 돌파",intro:"멀티 통화 크로스 조합. AUDCAD 그리드 바스켓 C2와 USDJPY 스윙 돌파 두 가지 프로그램. 모든 주문에 TP/SL, 그리드·마틴·항복 없음, 오버나이트 없음.",bullets:["AUDCAD 그리드 바스켓 C2와 USDJPY 스윙 돌파","주문별 TP/SL, 통일된 리스크 기준","소액·대형 계정 모두 적용","그리드·마틴·항복 없음, 오버나이트 없음"],stats:[["원금","$2,000"],["순수익","$12,580.02"],["PF","2.43"],["최대 NV 손실","9.71%"],["기간","56개월"],["마진 레벨","602.04%"]],how:["MT5는 ex5, MT4는 ex4를 Experts에 넣습니다.","AUDCAD 또는 USDJPY 차트에 EA를 부착하고 알고리즘 거래를 켭니다.","16자리 인증 코드를 입력합니다.","랏 0.01, 패널 확대 110, 나머지는 기본값."],plans:[{tag:"소프트웨어",name:"월 / 3개월 / 연간",price:"$299 / $899 / $2,399",note:"기간별 라이선스."},{tag:"복사 팔로우",name:"신규 계정",price:"3 / 7",note:"위험 인지·적합성 평가 필요."}],note:"리스크 원칙: 그리드·마틴·항복 없음, 오버나이트 없음, 주문별 하드 손절.",eaTitle:"다운로드",eaMeta:"버전 v1.0.0 · 업데이트 2026-12-13 · MT4 / MT5 지원",eaSource:"컴파일된 프로그램 파일만 제공하며 소스 코드는 제공하지 않습니다.",eaRisk:"리스크 안내: EA는 수익을 보장하지 않습니다. 먼저 데모 계좌에서 테스트하시고 모든 거래 손실의 책임은 본인에게 있습니다.",caps:["백테스트 통계와 자산 곡선.","MT4 보고서.","자산 곡선.","협력 방식과 가격."],gloss:["총 수익=순이익","수익 인자=PF","최대 낙폭=최대 손실"]},
+"ja":{name:"複数通貨クロスバスケット",tag:"AUDCAD グリッド C2とUSDJPY スイング突破",intro:"複数通貨クロスの組み合わせ。AUDCAD グリッドバスケット C2 と USDJPY スイング突破の2プログラム。全注文にTP/SL付き、グリッド・マーチン・耐えなし、オーバーナイトなし。",bullets:["AUDCAD グリッドバスケット C2 と USDJPY スイング突破","全注文TP/SL付き、統一リスク基準","小口・大口座両対応","グリッド・マーチン・耐えなし・オーバーナイトなし"],stats:[["元本","$2,000"],["純利益","$12,580.02"],["PF","2.43"],["最大DD","9.71%"],["期間","56か月"],["証拠水準","602.04%"]],how:["MT5にex5、MT4にex4をExpertsへ。","AUDCAD または USDJPY チャートにアタッチしアルゴ取引を有効化。","16桁の認証コードを入力。","ロット0.01、パネル110%、他は初期値。"],plans:[{tag:"ソフトライセンス",name:"月 / 三か月 / 年",price:"$299 / $899 / $2,399",note:"期間別ライセンス。"},{tag:"コピーフォロー",name:"新規口座",price:"3 / 7",note:"リスク理解・適合性評価が必要。"}],note:"リスク原則：グリッド・マーチン・耐えなし、オーバーナイトなし、全注文ハード損切り。",eaTitle:"ダウンロード",eaMeta:"バージョン v1.0.0 · 更新 2026-12-13 · MT4 / MT5 対応",eaSource:"コンパイル済みのプログラムファイルのみ提供し、ソースコードは提供しません。",eaRisk:"リスク注意：EAは利益を保証しません。まずデモ口座でテストし、取引リスクはすべてご自身で負担してください。",caps:["バックテスト統計と資産曲線.","MT4レポート.","資産曲線.","協業プランと価格."],gloss:["総利益=純益","利益ファクター=PF","最大DD=最大下落"]},
+"en":{name:"Multi-Currency Basket",tag:"AUDCAD Grid C2 and USDJPY Swing",intro:"A multi-currency basket combining AUDCAD Grid Basket C2 and USDJPY Swing. Every order has TP/SL; no grid, no martingale, no averaging down, no overnight.",bullets:["AUDCAD Grid Basket C2 and USDJPY Swing","TP/SL on every order, unified risk rules","Works for small and large accounts","No grid, no martingale, no averaging down, no overnight"],stats:[["Starting balance","$2,000"],["Net profit","$12,580.02"],["PF","2.43"],["Max equity loss","9.71%"],["Period","56 months"],["Margin level","602.04%"]],how:["Place ex5 in MT5 or ex4 in MT4 → MQL4/MQL5 → Experts.","Attach the EA to an AUDCAD or USDJPY chart and enable algorithmic trading.","Enter the 16-digit licence code.","Default 0.01 lot, panel zoom 110%, everything else default."],plans:[{tag:"Software",name:"Monthly / Quarterly / Annual",price:"$299 / $899 / $2,399",note:"Licence by period."},{tag:"Copy follow",name:"New account",price:"3 / 7",note:"Subject to risk awareness and suitability assessment."}],note:"Risk rules: no grid, no martingale, no averaging down, no overnight, hard stop on every order.",eaTitle:"Downloads",eaMeta:"Version v1.0.0 · Updated 2026-12-13 · MT4 / MT5",eaSource:"Compiled builds only; source code is not provided.",eaRisk:"Risk notice: trading EAs do not guarantee profit. Please test on a demo account first; you bear all trading risks.",caps:["Backtest stats and equity curve.","MT4 report.","Equity curve.","Partnership and pricing poster."],gloss:["Total profit=net gain","Profit factor=PF","Max drawdown=largest loss"]}
+}
+},
+{
+id:"nichao",code:"COUNTER-TREND DEEP DIP",ea:true,files:[
+{n:"逆潮深跌_授权版.ex5",s:"MT5 · EA",href:"https://github.com/joohebin/ea-releases/releases/download/nichao-v1.0.0/YIJUN_CounterTrend_DeepDip.ex5"},
+{n:"逆潮深跌_授权版.ex4",s:"MT4 · EA",href:"https://github.com/joohebin/ea-releases/releases/download/nichao-v1.0.0/YIJUN_CounterTrend_DeepDip.ex4"}],
+figs:["assets/nichao_report.jpg","assets/nichao_ui.jpg"],
+download:"https://github.com/joohebin/ea-releases/releases/download/nichao-v1.0.0/YIJUN_CounterTrend_DeepDip.ex4",
+t:{
+"zh-CN":{name:"逆潮深跌",tag:"XAUUSD 高频做佣金 · 不伤本",intro:"稳定产手续费，不挑行情，平均持仓 3 分钟。57 个月开仓 14,157 次，PF 1.07。自带波动闸门，变绿符合条件才会开仓，不符合则禁止入场。",bullets:["稳定产手续费，不挑行情","平均持仓 3 分钟","57 个月开仓 14,157 次，PF 1.07","默认最大 3 单持仓，可自行改到 10 单","波动闸门变绿才开仓，不符合禁止入场"],stats:[["本金","$5,000"],["净盈利","$6,821.50"],["PF","1.07"],["最大净值亏损","13.37%"],["交易次数","14,157"],["预付款维持率","5127.78%"]],how:["把 ex5 放 MT5、ex4 放 MT4 的 Experts 文件夹。","挂载到 XAUUSD 图表，启用算法交易。","参数建议按默认：最大 3 单持仓，最大可改到 10 单。","等待波动闸门变绿后自动开仓。"],plans:[{tag:"软件授权",name:"授权与佣金方案",price:"咨询报价",note:"具体授权周期与佣金方案请扫码咨询。"}],note:"5K 本金、风控线 50%、做 0.05 手的示例：净盈利 6,821 美元，另产生约 707.85 手交易量。",caps:["MT4 回测报告。","EA 面板：波动闸门、持仓上限与运行状态。"],gloss:["波动闸门=入场过滤条件","变绿=符合开仓条件","每单手数=仓位大小"]},
+"zh-TW":{name:"逆潮深跌",tag:"XAUUSD 高頻做佣金 · 不傷本",intro:"穩定產手續費，不挑行情，平均持倉 3 分鐘。57 個月開倉 14,157 次，PF 1.07。自帶波動閘門，變綠符合條件才開倉。",bullets:["穩定產手續費，不挑行情","平均持倉 3 分鐘","57 個月 14,157 次，PF 1.07","預設最多 3 單，可改到 10 單","波動閘門變綠才開倉"],stats:[["本金","$5,000"],["淨獲利","$6,821.50"],["PF","1.07"],["最大淨值虧損","13.37%"],["交易次數","14,157"],["保證金水準","5127.78%"]],how:["ex5 放 MT5，ex4 放 MT4 的 Experts。","掛在 XAUUSD 圖表並啟用演算法交易。","參數建議預設最多 3 單，最大可改 10 單。","等波動閘門變綠自動開倉。"],plans:[{tag:"軟體授權",name:"授權與傭金方案",price:"諮詢報價",note:"請掃碼諮詢。"}],note:"5K 本金、風控線 50%、0.05 手範例：淨獲利 6,821 美元。",caps:["MT4 回測報告。","EA 面板：波動閘門與持倉上限。"],gloss:["波動閘門=進場過濾","變綠=符合開倉條件"]},
+"ko":{name:"역조 침체 고빈도",tag:"XAUUSD 수수료 전략 · 원금 보호",intro:"안정적으로 수수료를 창출하며 시장을 가리지 않습니다. 평균 보유 3분, 57개월간 14,157회 진입, PF 1.07. 변동성 게이트가 초록일 때만 진입하고, 조건 미충족 시 진입을 금지합니다.",bullets:["안정적 수수료 창출, 시장 무관","평균 보유 3분","57개월 14,157회, PF 1.07","기본 최대 3포지션, 최대 10까지 변경 가능","변동성 게이트가 초록일 때만 진입"],stats:[["원금","$5,000"],["순수익","$6,821.50"],["PF","1.07"],["최대 드로다운","13.37%"],["진입 횟수","14,157"],["마진 레벨","5127.78%"]],how:["MT5는 ex5, MT4는 ex4를 Experts에.","XAUUSD 차트에 부착하고 알고리즘 거래 켜기.","기본 최대 3포지션, 최대 10까지 조정 가능.","게이트가 초록이 되면 자동 진입."],plans:[{tag:"라이선스",name:"수수료 플랜",price:"문의",note:"QR로 문의해 주세요."}],note:"5K 원금·리스크 50%·0.05랏 예시: 순수익 $6,821.",caps:["MT4 백테스트 보고서.","EA 패널: 변동성 게이트와 보유 한도."],gloss:["변동성 게이트=진입 필터","초록=진입 조건 충족"]},
+"ja":{name:"Counter-Trend Deep Dip",tag:"XAUUSD 手数料獲得 · 元本保護",intro:"相場を選ばず安定して手数料を生みます。平均保有3分、57か月で14,157回エントリー、PF 1.07。ボラティリティゲートがグリーンのときだけエントリーし、条件を満たさない場合はエントリーを禁止します。",bullets:["安定した手数料獲得、相場を選ばない","平均保有3分","57か月14,157回、PF 1.07","初期値最大3ポジション、最大10まで変更可","ゲートがグリーンの時だけエントリー"],stats:[["元本","$5,000"],["純利益","$6,821.50"],["PF","1.07"],["最大DD","13.37%"],["エントリー数","14,157"],["証拠水準","5127.78%"]],how:["MT5にex5、MT4にex4をExpertsへ。","XAUUSDチャートにアタッチしアルゴ取引を有効化。","初期値は最大3ポジション、最大10まで変更可。","ゲートがグリーンになると自動エントリー。"],plans:[{tag:"ライセンス",name:"手数料プラン",price:"お問い合わせ",note:"QRからご連絡ください。"}],note:"5K元本・リスク50%・0.05ロット例：純利益 $6,821。",caps:["MT4バックテストレポート.","EAパネル：ボラゲートと保有上限."],gloss:["ボラゲート=エントリーフィルター","グリーン=条件成立"]},
+"en":{name:"Counter-Trend Deep Dip",tag:"XAUUSD high-frequency commission · capital-safe",intro:"Generates steady commission in any market. Average hold three minutes; 14,157 entries over 57 months with PF 1.07. A built-in volatility gate only allows entries when it turns green.",bullets:["Steady commission, market-neutral","Average 3-minute hold","14,157 entries in 57 months, PF 1.07","Default max 3 positions, adjustable up to 10","Volatility gate blocks entries unless green"],stats:[["Starting balance","$5,000"],["Net profit","$6,821.50"],["PF","1.07"],["Max equity loss","13.37%"],["Total entries","14,157"],["Margin level","5127.78%"]],how:["Place ex5 in MT5 or ex4 in MT4 → Experts.","Attach to XAUUSD and enable algo trading.","Keep defaults: max 3 positions, adjustable to 10.","The system enters automatically once the gate turns green."],plans:[{tag:"Licence",name:"Licence & commission plan",price:"Enquire",note:"Scan a QR code for details."}],note:"Example at 5K capital, 50% risk line and 0.05 lot: net profit $6,821.",caps:["MT4 backtest report.","EA panel: volatility gate and position cap."],gloss:["Volatility gate=entry filter","Green=conditions met"]}
+}
+},
+{
+id:"bullet",code:"SINGLE BULLET · 5-STRATEGY TEAM",files:[
+{n:"壹钧_五策略组合_历史表现档案.html",s:"HTML · Open in browser",href:"assets/bullet_report.html"}],
+eaGroups:[
+{key:"standard",langName:{"zh-CN":"一单一结标准打法","zh-TW":"一單一結標準打法","ko":"일균 싱글 불렛 표준 전략","ja":"壱鈞シングルバレット標準打法","en":"YIJUN Single Bullet Standard"},files:[
+{n:"壹钧一单一结标准打法.ex5",s:"MT5 · EA",href:"https://github.com/joohebin/ea-releases/releases/download/bullet-v1.0.0/YIJUN_SingleBullet.ex5"},
+{n:"壹钧一单一结标准打法.ex4",s:"MT4 · EA",href:"https://github.com/joohebin/ea-releases/releases/download/bullet-v1.0.0/YIJUN_SingleBullet.ex4"}]}
+],
+figs:["assets/bullet_4.jpg","assets/bullet_5.jpg","assets/bullet_7.jpg","assets/bullet_8.jpg","assets/bullet_10.jpg","assets/bullet_12.jpg","assets/bullet_14.jpg","assets/bullet_16.jpg","assets/bullet_18.jpg"],
+download:"assets/bullet_report.html",
+t:{
+"zh-CN":{name:"单发子弹",tag:"不是一个按钮，是一支系统小队",intro:"一单一结、顺势动量突破策略。每天平均 2–5 单，胜率 77.67%；过去 24 个月实盘最大回撤约 18.2%，不复利月化约 9–11%。不马丁、不网格、不过夜、不扛仓。",bullets:["一单一结，顺势动量突破","每天平均 2–5 单，胜率 77.67%","24 个月实盘最大回撤约 18.2%，不复利月化约 9–11%","5K 本例：首开 0.03–0.06 手 → +$12 价差自动减半 → 三级吊灯追踪，最高吃到 $80 价差","每单 ATR 动态止损（$18–24 封顶），每套连亏 2 单冷却 12 小时","不马丁｜不网格｜不过夜｜不扛仓"],stats:[["胜率","77.67%"],["日均单数","2–5"],["最大回撤","约 18.2%"],["不复利月化","9–11%"],["观察期","24 个月"],["止损","ATR $18–24"]],how:["文件 → 打开数据文件夹，进入 MQL4/MQL5 → Experts，把 EA 复制进去。","导航窗口「EA交易」右键刷新，把 EA 拖到 XAUUSD 图表。","勾选「允许算法交易/自动交易」，填入 16 位授权码（一账号一码，必填）。","按需设置开仓手数、首减仓手数与六个模块开关，其余保持默认。","面板按五个程序分行显示各程序持仓与浮盈亏（Gold Balance · Keeper · Sharp · Shadow Guard · Dawn）。"],plans:[{tag:"复制跟随",name:"自有账户",price:"4 / 6",note:"随时开启、随时暂停复制跟随。"},{tag:"复制跟随",name:"新注册账户",price:"3 / 7",note:"需先通过风险认知与适配评估。"}],eaTitle:"下载程序",eaMeta:"版本 v1.0.0 · 更新 2026-12-13 · 适用 MT4 / MT5",eaSource:"仅提供编译后的程序文件，不提供源码。",eaRisk:"风险提示：交易 EA 不保证盈利，请先在模拟账户测试，所有交易风险由您自行承担。",note:"五套组合：影卫（综合第一，PF 2.70）、守壹（PF 2.61，DD 最低）、金衡（PF 1.91，月化最高）、破晓（PF 2.39）、锐取（PF 2.17）。",caps:["1000 美元信号源账户报告（22 个月）。","另一份信号源报告。","一笔订单 OMS 生命周期。","OMS 执行细节。","2025.10–2026.7 行情表现。","一单一结五套组合海报。","不是一个程序押所有行情。","复制跟随合作模式。","注意事项与重磅数据事件清单。"],gloss:["一单一结=每笔独立平仓","吊灯追踪=移动止盈","风控线=账户最大亏损限制","复制跟随=同步交易"]},
+"zh-TW":{name:"單發子彈",tag:"不是一個按鈕，是一支系統小隊",intro:"一單一結、順勢動量突破。每天平均 2–5 單，勝率 77.67%；過去 24 個月實盤最大回撤約 18.2%，不動復月化約 9–11%。不馬丁、不網格、不過夜、不扛倉。",bullets:["一單一結，順勢動量突破","每天 2–5 單，勝率 77.67%","24 個月最大回撤約 18.2%，月化 9–11%","5K 例：首開 0.03–0.06 手 → +$12 減半 → 三級吊燈，最高 $80","ATR 動態停損 $18–24，連虧 2 單冷卻 12 小時","無馬丁、無網格、不過夜、不扛倉"],stats:[["勝率","77.67%"],["日均單數","2–5"],["最大回撤","約 18.2%"],["月化","9–11%"],["觀察期","24 個月"],["停損","ATR $18–24"]],how:["檔案 → 開啟資料夾，進入 MQL4/MQL5 → Experts，把 EA 複製進去。","導航視窗「EA交易」右鍵重新整理，把 EA 拖到 XAUUSD 圖表。","勾選「允許演算法交易/自動交易」，填入 16 位授權碼（一帳號一碼，必填）。","按需設定開倉手數、首減倉手數與六個模組開關，其餘保持預設。","面板按五個程式分行顯示各程式持倉與浮盈虧（Gold Balance · Keeper · Sharp · Shadow Guard · Dawn）。"],plans:[{tag:"複製跟隨",name:"自有帳戶",price:"4 / 6",note:"隨時開啟或暫停。"},{tag:"複製跟隨",name:"新註冊帳戶",price:"3 / 7",note:"需風險認知與適配評估。"}],eaTitle:"下載程式",eaMeta:"版本 v1.0.0 · 更新 2026-12-13 · 適用 MT4 / MT5",eaSource:"僅提供編譯後的程式檔案，不提供原始碼。",eaRisk:"風險提示：交易 EA 不保證盈利，請先在模擬帳戶測試，所有交易風險由您自行承擔。",note:"五套組合：影衛、守壹、金衡、破曉、銳取。",caps:["1000 美元信號源報告。","另一份報告。","OMS 生命週期。","OMS 細節。","2025.10–2026.7 表現。","五套組合海報。","非單一程序押行情。","複製跟隨模式。","注意事項。"],gloss:["一單一結=每筆獨立平倉","吊燈追蹤=移動止盈","風控線=最大虧損限制"]},
+"ko":{name:"싱글 불렛",tag:"버튼 하나가 아닌 시스템 팀",intro:"한 번에 한 건씩 청산하는 추세 모멘텀 돌파 전략. 하루 평균 2~5건, 승률 77.67%. 최근 24개월 실계좌 최대 낙폭 약 18.2%, 복리 미적용 월 9~11%. 마틴·그리드·오버나이트·항복 없음.",bullets:["한 건씩 청산, 추세 모멘텀 돌파","하루 2~5건, 승률 77.67%","24개월 최대 DD 약 18.2%, 월 9~11%","5K 예: 0.03~0.06랏 → +$12 차익 후 절반 보호 → 3단 트레일링, 최대 $80","ATR 손절 $18~24, 2연패 시 12시간 쿨링","마틴·그리드·오버나이트·항복 없음"],stats:[["승률","77.67%"],["일일 건수","2–5"],["최대 DD","약 18.2%"],["월 수익률","9–11%"],["관찰 기간","24개월"],["손절","ATR $18–24"]],how:["파일 → 데이터 폴더 열기 → MQL4/MQL5 → Experts로 EA를 복사합니다.","탐색 창의 'EA 트레이딩'을 우클릭해 새로 고치고, EA를 XAUUSD 차트에 드래그합니다.","'알고리즘 거래/자동 거래'를 체크하고 16자리 인증 코드를 입력합니다(계정당 1개, 필수).","진입 수량·첫 감량 수량과 6개 모듈 스위치를 필요에 맞춰 설정하고 나머지는 기본값을 둡니다.","패널은 5개 프로그램별로 줄을 나눠 각 프로그램의 보유와 손익을 확인합니다(Gold Balance · Keeper · Sharp · Shadow Guard · Dawn)."],plans:[{tag:"복사 팔로우",name:"보유 계정",price:"4 / 6",note:"언제든 시작·중지 가능."},{tag:"복사 팔로우",name:"신규 계정",price:"3 / 7",note:"위험 인지·적합성 평가 필요."}],eaTitle:"다운로드",eaMeta:"버전 v1.0.0 · 업데이트 2026-12-13 · MT4 / MT5 지원",eaSource:"컴파일된 프로그램 파일만 제공하며 소스 코드는 제공하지 않습니다.",eaRisk:"리스크 안내: EA는 수익을 보장하지 않습니다. 먼저 데모 계좌에서 테스트하시고 모든 거래 손실의 책임은 본인에게 있습니다.",note:"5개 조합: Shadow Guard(PF 2.70), Keeper(PF 2.61), Gold Balance(PF 1.91), Dawn(PF 2.39), Sharp(PF 2.17).",caps:["$1,000 신호 계정 보고서(22개월).","두 번째 보고서.","주문 OMS 라이프사이클.","OMS 실행 세부.","2025.10–2026.7 성과.","5전략 조합 포스터.","단일 전략 의존 아님.","복사 팔로우 방식.","주의사항과 이벤트 목록."],gloss:["1건 청산=개별 청산","트레일링=이동 익절","리스크 라인=최대 손실 한도"]},
+"ja":{name:"シングルバレット",tag:"ボタン一つではなく、システムチーム",intro:"ワンポジション決済の順張りモメンタム突破戦略。1日平均2〜5件、勝率77.67%。直近24か月の実口座最大DDは約18.2%、単利で月9〜11%。マーチン・グリッド・オーバーナイト・耐えなし。",bullets:["1件ずつ決済、順張りモメンタム","1日2〜5件、勝率77.67%","24か月最大DD約18.2%、単利月9〜11%","5K例：0.03〜0.06ロット → +$12で半分保護 → 3段トレーリング、最大$80","ATR損切り$18〜24、2連敗で12時間クール","マーチン・グリッド・オーバーナイト・耐えなし"],stats:[["勝率","77.67%"],["1日件数","2–5"],["最大DD","約18.2%"],["月利","9–11%"],["期間","24か月"],["損切り","ATR $18–24"]],how:["ファイル → データフォルダを開く → MQL4/MQL5 → Experts に EA をコピーします。","ナビゲーション窓の「EA取引」を右クリックして更新し、EA を XAUUSD チャートにドラッグします。","「アルゴリズム取引/自動売買」を有効にし、16桁の認証コードを入力します(口座ごとに1つ、必須)。","新規ロット・初回減量ロットと6モジュールのスイッチを必要に応じて設定し、他は初期値のままです。","パネルは5プログラム別に行を分け、各プログラムの保有と損益を確認します(Gold Balance · Keeper · Sharp · Shadow Guard · Dawn)."],plans:[{tag:"コピーフォロー",name:"既存口座",price:"4 / 6",note:"いつでも開始・停止可能。"},{tag:"コピーフォロー",name:"新規口座",price:"3 / 7",note:"リスク理解・適合性評価が必要。"}],eaTitle:"ダウンロード",eaMeta:"バージョン v1.0.0 · 更新 2026-12-13 · MT4 / MT5 対応",eaSource:"コンパイル済みのプログラムファイルのみ提供し、ソースコードは提供しません。",eaRisk:"リスク注意：EAは利益を保証しません。まずデモ口座でテストし、取引リスクはすべてご自身で負担してください。",note:"5 strategies: Shadow Guard · Keeper · Gold Balance · Dawn · Sharp.",caps:["$1,000シグナル口座レポート(22か月).","別レポート.","注文OMSライフサイクル.","OMS実行詳細.","2025.10–2026.7の成績.","5戦略チームポスター.","単一戦略依存ではない.","コピーフォロー.","注意事項とイベント一覧."],gloss:["1件決済=個別決済","トレーリング=移動利確","リスク線=最大損失限度"]},
+"en":{name:"Single Bullet",tag:"Not one button — a system team",intro:"One trade at a time, trend-momentum breakout. Around 2–5 trades a day, 77.67% win rate. Over the past 24 months of live data, max drawdown about 18.2%, non-compounded monthly 9–11%. No martingale, no grid, no overnight, no averaging down.",bullets:["One trade at a time, momentum breakout","2–5 trades daily, 77.67% win rate","24-month max DD ~18.2%, simple monthly 9–11%","5K example: 0.03–0.06 lot → halve at +$12 → 3-stage trailing, up to $80","ATR stop $18–24 capped; two losses auto-cool for 12 hours","No martingale / grid / overnight / averaging down"],stats:[["Win rate","77.67%"],["Trades / day","2–5"],["Max DD","~18.2%"],["Monthly (simple)","9–11%"],["Observation","24 months"],["Stop","ATR $18–24"]],how:["File → Open Data Folder → MQL4/MQL5 → Experts, copy the EA in.","Right-click 'Expert Advisors' in the Navigator and refresh, then drag the EA onto the XAUUSD chart.","Enable algo/auto trading and enter the 16-digit licence code (one per account, required).","Set base lot, first-reduction lot and the six module switches as needed; leave the rest default.","The panel shows five program rows — Gold Balance, Keeper, Sharp, Shadow Guard, Dawn — with each program's position and P/L."],plans:[{tag:"Copy follow",name:"Existing account",price:"4 / 6",note:"Start or pause copy-follow any time."},{tag:"Copy follow",name:"New account",price:"3 / 7",note:"Subject to risk awareness and suitability assessment."}],eaTitle:"Downloads",eaMeta:"Version v1.0.0 · Updated 2026-12-13 · MT4 / MT5",eaSource:"Compiled builds only; source code is not provided.",eaRisk:"Risk notice: trading EAs do not guarantee profit. Please test on a demo account first; you bear all trading risks.",note:"Five strategies: Shadow Guard (PF 2.70), Keeper (PF 2.61), Gold Balance (PF 1.91), Dawn (PF 2.39), Sharp (PF 2.17).",caps:["$1,000 signal account report (22 months).","Second signal report.","OMS lifecycle of one order.","OMS execution detail.","Performance in 2025.10–2026.7.","Five-strategy team poster.","Not one program for all markets.","Copy-follow partnership.","Notes and high-impact event list."],gloss:["One-trade close=each position closed separately","Trailing=moving take-profit","Risk line=max account loss limit"]}
+}
+},
+{
+id:"review",code:"YIJUN REVIEW · ACCOUNT REVIEW TOOL",ea:true,files:[
+{n:"壹钧绩鉴.ex5",s:"MT5",href:"https://github.com/joohebin/ea-releases/releases/download/review-v1.0.0/YIJUN_ReviewTool.ex5"},
+{n:"壹钧绩鉴.ex4",s:"MT4",href:"https://github.com/joohebin/ea-releases/releases/download/review-v1.0.0/YIJUN_ReviewTool.ex4"}
+],
+t:{
+"zh-CN":{name:"壹钧绩鉴",tag:"账户复盘工具 · 不替你操作账户",intro:"一款 MT4/MT5 通用的账户复盘指标，用来回看历史行情与持仓表现；它不替你下单、不自动交易。免费领取，永久免费使用。",bullets:["MT4 / MT5 通用，复盘查看历史走势与交易记录","只做复盘展示，不自动开平仓、不干预账户","以指标形式加载到 K 线图，双击即可查看","永久免费使用，更新联系 QQ：1804598873"],stats:[["工具类型","账户复盘指标"],["适用平台","MT4 / MT5"],["加载方式","挂入 K 线图"],["费用","免费 · 永久使用"]],how:["MT4：文件 → 打开数据文件夹 → MQL4 → Indicators，导入「壹钧绩鉴.ex4」，重启 MT4。","MT5：文件 → 打开数据文件夹 → MQL5 → Indicators，导入「壹钧绩鉴.ex5」，重启 MT5。","在导航器 → 技术指标中找到「壹钧绩鉴」，双击加载到 K 线图即可查看。","版本更新请联系 QQ：1804598873；本工具永久免费使用。"],plans:[{tag:"免费领取",name:"复盘工具",price:"免费",note:"永久免费使用；更新请联系 QQ 1804598873。"}],eaTitle:"下载工具",eaMeta:"版本 v1.0.0 · 更新 2026-12-13 · 适用 MT4 / MT5",eaSource:"仅提供编译后的指标文件，不提供源码。",eaRisk:"风险提示：复盘工具不产生交易信号，历史走势不代表未来结果，请理性看待。",note:"本工具为复盘指标，不替你操作账户，不构成任何交易建议。",caps:[],gloss:[]},
+"zh-TW":{name:"壹鈞績鑑",tag:"帳戶復盤工具 · 不替你操作帳戶",intro:"一款 MT4/MT5 通用的帳戶復盤指標，用來回看歷史行情與持倉表現；它不替你下單、不自動交易。免費領取，永久免費使用。",bullets:["MT4 / MT5 通用，復盤查看歷史走勢與交易記錄","只做復盤展示，不自動開平倉、不干預帳戶","以指標形式掛載到 K 線圖，雙擊即可查看","永久免費使用，更新聯繫 QQ：1804598873"],stats:[["工具類型","帳戶復盤指標"],["適用平台","MT4 / MT5"],["掛載方式","掛入 K 線圖"],["費用","免費 · 永久使用"]],how:["MT4：檔案 → 開啟資料夾 → MQL4 → Indicators，導入「壹鈞績鑑.ex4」，重啟 MT4。","MT5：檔案 → 開啟資料夾 → MQL5 → Indicators，導入「壹鈞績鑑.ex5」，重啟 MT5。","於導航器 → 技術指標找到「壹鈞績鑑」，雙擊掛載到 K 線圖即可查看。","版本更新請聯繫 QQ：1804598873；本工具永久免費使用。"],plans:[{tag:"免費領取",name:"復盤工具",price:"免費",note:"永久免費使用；更新請聯繫 QQ 1804598873。"}],eaTitle:"下載工具",eaMeta:"版本 v1.0.0 · 更新 2026-12-13 · 適用 MT4 / MT5",eaSource:"僅提供編譯後的指標檔案，不提供原始碼。",eaRisk:"風險提示：復盤工具不產生交易訊號，歷史走勢不代表未來結果，請理性看待。",note:"本工具為復盤指標，不替你操作帳戶，不構成任何交易建議。",caps:[],gloss:[]},
+"ko":{name:"Account Review Tool",tag:"계좌 복기 도구 · 계좌를 대신 운용하지 않음",intro:"MT4/MT5 공용 계좌 복기 지표로, 과거 시세와 포지션 성과를 되돌아봅니다. 주문을 대신 하거나 자동 거래하지 않습니다. 무료 제공, 영구 무료 사용.",bullets:["MT4 / MT5 공용, 과거 흐름과 거래 기록 복기","복기 표시만, 자동 진입·청산 없음, 계좌 개입 없음","지표 형태로 차트에 부착, 더블클릭으로 확인","영구 무료 사용, 업데이트 문의 QQ: 1804598873"],stats:[["도구 유형","계좌 복기 지표"],["지원 플랫폼","MT4 / MT5"],["적용 방식","차트에 부착"],["비용","무료 · 영구 사용"]],how:["MT4: 파일 → 데이터 폴더 열기 → MQL4 → Indicators에 「Account Review Tool.ex4」를 넣고 MT4를 재시작합니다.","MT5: 파일 → 데이터 폴더 열기 → MQL5 → Indicators에 「Account Review Tool.ex5」를 넣고 MT5를 재시작합니다.","네비게이터 → 기술 지표에서 「Account Review Tool」을 찾아 더블클릭하면 차트에 부착됩니다.","버전 업데이트는 QQ 1804598873로 문의하세요. 본 도구는 영구 무료입니다."],plans:[{tag:"무료 제공",name:"복기 도구",price:"무료",note:"영구 무료 사용; 업데이트는 QQ 1804598873 문의."}],eaTitle:"다운로드",eaMeta:"버전 v1.0.0 · 업데이트 2026-12-13 · MT4 / MT5 지원",eaSource:"컴파일된 지표 파일만 제공하며 소스 코드는 제공하지 않습니다.",eaRisk:"리스크 안내: 복기 도구는 거래 신호를 만들지 않으며 과거 흐름이 미래 결과를 보장하지 않습니다.",note:"본 도구는 복기 지표로 계좌를 대신 운용하지 않으며 어떠한 거래 조언도 제공하지 않습니다.",caps:[],gloss:[]},
+"ja":{name:"Account Review Tool",tag:"口座レビューツール · 口座を代わりに操作しない",intro:"MT4/MT5 共通の口座レビュー指標。過去の相場とポジション成績を振り返るためのもので、発注の代行や自動売買は行いません。無料配布、永久無料です。",bullets:["MT4 / MT5 共通、過去の値動きと取引記録をレビュー","レビュー表示のみ、自動エントリー・決済なし、口座に干渉しない","指標としてチャートに読み込み、ダブルクリックで表示","永久無料、更新連絡先 QQ：1804598873"],stats:[["ツール種別","口座レビュー指標"],["対応プラットフォーム","MT4 / MT5"],["適用方法","チャートに読み込み"],["費用","無料 · 永久利用"]],how:["MT4: ファイル → データフォルダを開く → MQL4 → Indicators に「Account Review Tool.ex4」を入れ、MT4を再起動します。","MT5: ファイル → データフォルダを開く → MQL5 → Indicators に「Account Review Tool.ex5」を入れ、MT5を再起動します。","ナビゲーター → テクニカル指標から「Account Review Tool」を探し、ダブルクリックでチャートに読み込みます。","バージョン更新は QQ 1804598873 までご連絡ください。本ツールは永久無料です。"],plans:[{tag:"無料配布",name:"レビューツール",price:"無料",note:"永久無料; 更新は QQ 1804598873 まで。"}],eaTitle:"ダウンロード",eaMeta:"バージョン v1.0.0 · 更新 2026-12-13 · MT4 / MT5 対応",eaSource:"コンパイル済みの指標ファイルのみ提供し、ソースコードは提供しません。",eaRisk:"リスク注意: レビューツールは売買シグナルを生成せず、過去の値動きが将来の結果を保証しません。",note:"本ツールはレビュー指標であり、口座を代わりに操作せず、いかなる売買助言も行いません。",caps:[],gloss:[]},
+"en":{name:"Account Review Tool",tag:"Account review tool · it does not trade your account",intro:"A review indicator for MT4/MT5 that replays past price action and position performance. It does not place orders or run auto trading. Free to download, permanently free.",bullets:["Works on MT4 / MT5 to review past action and trade history","Review display only; no auto entry/exit, no account interference","Loads onto the chart as an indicator; double-click to view","Permanently free; updates via QQ: 1804598873"],stats:[["Tool type","Account review indicator"],["Platform","MT4 / MT5"],["How to load","Attach to chart"],["Cost","Free · lifetime"]],how:["MT4: File → Open Data Folder → MQL4 → Indicators; place the .ex4 in, then restart MT4.","MT5: File → Open Data Folder → MQL5 → Indicators; place the .ex5 in, then restart MT5.","In the Navigator → Indicators, find the Account Review Tool and double-click to attach it to the chart.","For updates, contact QQ 1804598873; this tool is permanently free."],plans:[{tag:"Free download",name:"Review tool",price:"Free",note:"Permanently free; updates via QQ 1804598873."}],eaTitle:"Downloads",eaMeta:"Version v1.0.0 · Updated 2026-12-13 · MT4 / MT5",eaSource:"Compiled indicator files only; source code is not provided.",eaRisk:"Risk notice: the review tool produces no trading signals; past price action does not guarantee future results.",note:"This tool is a review indicator. It does not operate your account and provides no trading advice.",caps:[],gloss:[]}
+}
+},
+{
+id:"me",code:"MILLION ENGINE · SEMI AUTO",files:[
+{n:"45 种情景图册（逐图注解）.html",s:"HTML",href:"assets/百万引擎_45种情况图册_逐图注解.html",atlas:true}],
+filesTitle:{"zh-CN":"45 种情景注解","zh-TW":"45 種情境註解","ko":"45가지 시나리오 주석","ja":"45のシナリオ解説","en":"45 Scenario Notes"},
+eaGroups:[
+{key:"zh",langName:"中文",files:[
+{n:"YIJUN_MillionEngine_ZH.ex4",s:"MT4 · EA",href:"https://github.com/joohebin/ea-releases/releases/download/v1.0.0/YIJUN_MillionEngine_ZH.ex4"},
+{n:"YIJUN_MillionEngine_ZH.ex5",s:"MT5 · EA",href:"https://github.com/joohebin/ea-releases/releases/download/v1.0.0/YIJUN_MillionEngine_ZH.ex5"}]},
+{key:"en",langName:"English",files:[
+{n:"YIJUN_MillionEngine_EN.ex4",s:"MT4 · EA",href:"https://github.com/joohebin/ea-releases/releases/download/v1.0.0/YIJUN_MillionEngine_EN.ex4"},
+{n:"YIJUN_MillionEngine_EN.ex5",s:"MT5 · EA",href:"https://github.com/joohebin/ea-releases/releases/download/v1.0.0/YIJUN_MillionEngine_EN.ex5"}]},
+{key:"jp",langName:"日本語",files:[
+{n:"YIJUN_MillionEngine_JP.ex4",s:"MT4 · EA",href:"https://github.com/joohebin/ea-releases/releases/download/v1.0.0/YIJUN_MillionEngine_JP.ex4"},
+{n:"YIJUN_MillionEngine_JP.ex5",s:"MT5 · EA",href:"https://github.com/joohebin/ea-releases/releases/download/v1.0.0/YIJUN_MillionEngine_JP.ex5"}]},
+{key:"kr",langName:"한국어",files:[
+{n:"YIJUN_MillionEngine_KR.ex4",s:"MT4 · EA",href:"https://github.com/joohebin/ea-releases/releases/download/v1.0.0/YIJUN_MillionEngine_KR.ex4"},
+{n:"YIJUN_MillionEngine_KR.ex5",s:"MT5 · EA",href:"https://github.com/joohebin/ea-releases/releases/download/v1.0.0/YIJUN_MillionEngine_KR.ex5"}]}
+],
+figs:[],atlas:true,uiKey:"million",
+t:{
+"zh-CN":{name:"百万引擎",tag:"您只负责入场，剩下的交给系统",intro:"半自动量化交易软件，由入场信号引擎、壹钧 OMS 风控管理系统、5 因子止损概率评分三部分组成。",bullets:["入场信号引擎 · 胜率高达 75% 以上","壹钧 OMS 风控管理系统","止损风险 · 5 因子止损概率评分","人机边界清楚：软件不预测行情、不替客户决定方向"],stats:[["信号胜率","75%+"],["核心模块","3 部分"],["情景示例","45 种"],["执行方式","半自动"]],how:["注册账户并完成授权后下载安装包。","MT4/MT5：文件 → 打开数据文件夹 → MQL4/MQL5 → Experts。","把安装文件放入 Experts 文件夹。","重启 MT4/MT5，在专家列表启用。"],plans:[{tag:"个人授权",name:"直接授权",price:"899 美金",note:"一次购买，永久软件授权，无需更换现有账户。"},{tag:"账户合作",name:"账户合作授权",price:"1,000 美金以上",note:"完成开户与资金配置 → 开通授权 → 完成 10–15 次有效操作升级永久授权。"}],note:"两种方式，软件功能一致；直接授权不受账户合作条件限制。",eaTitle:"下载程序",eaMeta:"版本 v1.0.0 · 更新 2026-12-13 · 适用 MT4 / MT5",eaSource:"仅提供编译后的程序文件，不提供源码。",eaRisk:"风险提示：交易 EA 不保证盈利，请先在模拟账户测试，所有交易风险由您自行承担。",caps:[],gloss:[]},
+"zh-TW":{name:"百萬引擎",tag:"您只負責進場，剩下的交給系統",intro:"半自動量化交易軟體，由進場訊號引擎、壹鈞 OMS 風控管理系統、5 因子停損機率評分三部分組成。",bullets:["進場訊號引擎 · 勝率高達 75% 以上","壹鈞 OMS 風控管理系統","停損風險 · 5 因子停損機率評分","人機邊界清楚"],stats:[["訊號勝率","75%+"],["核心模組","3 部分"],["情境範例","45 種"],["執行方式","半自動"]],how:["註冊帳號並完成授權後下載安裝檔。","MT4/MT5：檔案 → 開啟資料夾 → MQL4/MQL5 → Experts。","放入 Experts 資料夾。","重啟 MT4/MT5 並啟用。"],plans:[{tag:"個人授權",name:"直接授權",price:"899 美金",note:"一次購買，永久授權。"},{tag:"帳戶合作",name:"帳戶合作授權",price:"1,000 美金以上",note:"完成指定操作升級永久授權。"}],note:"兩種方式軟體功能一致。",eaTitle:"下載程式",eaMeta:"版本 v1.0.0 · 更新 2026-12-13 · 適用 MT4 / MT5",eaSource:"僅提供編譯後的程式檔案，不提供原始碼。",eaRisk:"風險提示：交易 EA 不保證盈利，請先在模擬帳戶測試，所有交易風險由您自行承擔。",caps:[],gloss:[]},
+"ko":{name:"백만 엔진",tag:"진입만 하세요. 나머지는 시스템이.",intro:"반자동 퀀트 소프트웨어. 진입 신호 엔진, 일균 OMS 리스크 관리 시스템, 5요인 손절 확률 평가로 구성됩니다.",bullets:["진입 신호 엔진 · 승률 75% 이상","일균 OMS 리스크 관리 시스템","5요인 손절 확률 평가","사람과 시스템의 역할이 명확"],stats:[["신호 승률","75%+"],["핵심 모듈","3"],["시나리오","45"],["실행","반자동"]],how:["계정 개설·인증 후 설치 파일 다운로드.","MT4/MT5: 파일 → 데이터 폴더 → MQL4/MQL5 → Experts.","Experts에 파일을 넣습니다.","재시작 후 EA를 활성화합니다."],plans:[{tag:"개인",name:"직접 라이선스",price:"$899",note:"1회 구매, 영구 라이선스."},{tag:"계정 협력",name:"계정 협력 라이선스",price:"$1,000+",note:"조건 달성 시 영구 라이선스."}],note:"두 방식 모두 기능은 동일합니다.",eaTitle:"다운로드",eaMeta:"버전 v1.0.0 · 업데이트 2026-12-13 · MT4 / MT5 지원",eaSource:"컴파일된 프로그램 파일만 제공하며 소스 코드는 제공하지 않습니다.",eaRisk:"리스크 안내: EA는 수익을 보장하지 않습니다. 먼저 데모 계좌에서 테스트하시고 모든 거래 손실의 책임은 본인에게 있습니다.",caps:[],gloss:[]},
+"ja":{name:"百万エンジン",tag:"エントリーだけしてください。後はシステムが。",intro:"半自動クアントソフト。エントリーシグナルエンジン、壱鈞OMSリスク管理、5因子損切り確率評価で構成されます。",bullets:["エントリーシグナルエンジン · 勝率75%以上","壱鈞OMSリスク管理システム","5因子損切り確率評価","役割分担が明確"],stats:[["シグナル勝率","75%+"],["主要モジュール","3"],["シナリオ","45"],["実行","半自動"]],how:["口座登録・認証後、インストールファイルをダウンロード.","MT4/MT5：ファイル → データフォルダ → MQL4/MQL5 → Experts.","Expertsに入れる.","再起動してEAを有効化."],plans:[{tag:"個人",name:"直接ライセンス",price:"$899",note:"一度きりの購入、永久ライセンス."},{tag:"口座連携",name:"口座連携ライセンス",price:"$1,000以上",note:"条件達成で永久ライセンス."}],note:"どちらも機能は同じです。",eaTitle:"ダウンロード",eaMeta:"バージョン v1.0.0 · 更新 2026-12-13 · MT4 / MT5 対応",eaSource:"コンパイル済みのプログラムファイルのみ提供し、ソースコードは提供しません。",eaRisk:"リスク注意：EAは利益を保証しません。まずデモ口座でテストし、取引リスクはすべてご自身で負担してください。",caps:[],gloss:[]},
+"en":{name:"Million Engine",tag:"You handle the entry. The system handles the rest.",intro:"A semi-automated quant tool with three parts: entry-signal engine, YIJUN OMS risk management, and 5-factor stop-loss probability scoring.",bullets:["Entry signal engine · 75%+ win rate","YIJUN OMS risk management system","5-factor stop-loss probability score","Clear human/system boundary"],stats:[["Signal win rate","75%+"],["Core modules","3"],["Scenarios","45"],["Execution","Semi-auto"]],how:["Register and get licensed, then download the installer.","MT4/MT5: File → Open Data Folder → MQL4/MQL5 → Experts.","Copy files into Experts.","Restart MT4/MT5 and enable the EA."],plans:[{tag:"Personal",name:"Direct licence",price:"$899",note:"One-time purchase, permanent licence."},{tag:"Account partnership",name:"Account licence",price:"$1,000+",note:"Upgrade to permanent after required activity."}],note:"Both options include the same software features.",eaTitle:"Downloads",eaMeta:"Version v1.0.0 · Updated 2026-12-13 · MT4 / MT5",eaSource:"Compiled builds only; source code is not provided.",eaRisk:"Risk notice: trading EAs do not guarantee profit. Please test on a demo account first; you bear all trading risks.",caps:[],gloss:[]}
+}
+},
+{
+id:"grid",code:"GRID BASKET ASSISTANT",ea:true,files:[
+{n:"网格篮子辅助器.ex5",s:"MT5 · EA",href:"https://github.com/joohebin/ea-releases/releases/download/grid-v1.0.0/YIJUN_GridBasketAssistant.ex5"},
+{n:"网格篮子辅助器.ex4",s:"MT4 · EA",href:"https://github.com/joohebin/ea-releases/releases/download/grid-v1.0.0/YIJUN_GridBasketAssistant.ex4"}],
+figs:[],download:"https://github.com/joohebin/ea-releases/releases/download/grid-v1.0.0/YIJUN_GridBasketAssistant.ex4",uiKey:"grid",
+t:{
+"zh-CN":{name:"网格篮子辅助器",tag:"人负责判断方向，程序负责管理这一篮交易的执行边界",intro:"网格最危险的，不是看错方向，而是单子越来越多时，你已经不知道自己还能承受多少。开单前看清这一篮的预估风险，开单后由程序统一管理补仓、止盈和止损。",bullets:["开单前的风险预览：提前看到全部成交后的风险","整篮而非单笔的风险管理","人机边界清楚：软件不预测行情、不替客户决定方向","统一管理均价、止盈、止损、挂单和退出","补仓方式与补仓公式清晰可见"],stats:[["管理方式","整篮"],["核心能力","风险预览"],["人机边界","清楚"],["适用","分批进场"]],how:["把 ex5 放 MT5、ex4 放 MT4 的 Experts 文件夹。","重启 MT4/MT5 并启用。","先看风险预览，再决定是否开单。"],plans:[{tag:"已有账户",name:"永久授权",price:"$399",note:"一次授权，长期使用。"},{tag:"账户合作",name:"账户合作授权",price:"$1,000 起",note:"完成 10 笔交易。"}],note:"两种方式，程序功能一致。",caps:[],gloss:[]},
+"zh-TW":{name:"網格籃子輔助器",tag:"人負責判斷方向，程式負責管理這一籃的執行邊界",intro:"網格最危險的不是看錯方向，而是單子越來越多時，你已不知道還能承受多少。開單前看清預估風險，開單後由程式統一管理補倉、止盈與停損。",bullets:["開單前風險預覽","整籃而非單筆的風險管理","人機邊界清楚","統一管理均價、止盈、停損、掛單與退出","補倉方式與公式清晰"],stats:[["管理方式","整籃"],["核心能力","風險預覽"],["人機邊界","清楚"],["適用","分批進場"]],how:["ex5 放 MT5，ex4 放 MT4 的 Experts。","重啟並啟用。","先看風險預覽再開單。"],plans:[{tag:"已有帳戶",name:"永久授權",price:"$399",note:"一次授權，長期使用。"},{tag:"帳戶合作",name:"帳戶合作授權",price:"$1,000 起",note:"完成 10 筆交易。"}],note:"兩種方式程式功能一致。",caps:[],gloss:[]},
+"ko":{name:"그리드 바스켓 도우미",tag:"방향은 사람이, 실행 경계는 시스템이.",intro:"그리드의 위험은 방향을 틀리는 것이 아니라, 포지션이 늘어날수록 감당 한도를 잃는 것입니다. 개시 전 바스켓 전체 리스크를 미리 보고, 개시 후에는 시스템이 물타기·익절·손절을 통합 관리합니다.",bullets:["개시 전 리스크 미리보기","단건이 아닌 바스켓 전체 관리","사람과 시스템의 역할이 명확","평균가·익절·손절·대기주문·청산 통합 관리","보충 방식과 공식이 명확"],stats:[["관리 단위","바스켓"],["핵심","리스크 미리보기"],["역할","명확"],["적용","분할 진입"]],how:["MT5는 ex5, MT4는 ex4를 Experts에.","재시작 후 활성화.","리스크 미리보기를 먼저 확인."],plans:[{tag:"보유 계정",name:"영구 라이선스",price:"$399",note:"1회 구매, 장기 사용."},{tag:"계정 협력",name:"계정 협력",price:"$1,000+",note:"10건 거래 완료."}],note:"두 방식 모두 기능은 동일합니다.",caps:[],gloss:[]},
+"ja":{name:"グリッドバスケット補助",tag:"方向は人が、実行境界はシステムが。",intro:"グリッドの危険は方向を間違えることではなく、ポジションが増えるほど耐えられる額が分からなくなることです。開始前にバスケット全体のリスクを確認し、開始後はシステムが追加・利確・損切りを統一管理します。",bullets:["開始前リスクプレビュー","単発ではなくバスケット全体管理","役割分担が明確","平均価格・利確・損切り・指値・決済を一括管理","追加方式と計算式が明確"],stats:[["管理単位","バスケット"],["核心","リスクプレビュー"],["役割","明確"],["適用","分割エントリー"]],how:["MT5にex5、MT4にex4をExpertsへ.","再起動して有効化.","まずリスクプレビューを確認."],plans:[{tag:"既存口座",name:"永久ライセンス",price:"$399",note:"一度きり、長期利用."},{tag:"口座連携",name:"口座連携",price:"$1,000〜",note:"10回の取引を完了."}],note:"どちらも機能は同じです。",caps:[],gloss:[]},
+"en":{name:"Grid Basket Assistant",tag:"You judge direction; the system manages the basket's boundaries",intro:"The danger of grid trading is not a wrong call — it is losing track of how much you can tolerate as orders pile up. See the basket's estimated risk before entry, then let the system manage averaging, take-profit and stop-loss.",bullets:["Pre-entry risk preview","Basket-level, not single-order, risk management","Clear human/system boundary","Manages average price, TP, SL, pending orders and exit","Clear averaging method and formula"],stats:[["Unit","Basket"],["Core","Risk preview"],["Boundary","Clear"],["Use case","Scaled entries"]],how:["Place ex5 in MT5 or ex4 in MT4 → Experts.","Restart MT4/MT5 and enable.","Check the risk preview before opening."],plans:[{tag:"Existing account",name:"Permanent licence",price:"$399",note:"One-time licence for long-term use."},{tag:"Account partnership",name:"Account licence",price:"From $1,000",note:"Complete 10 trades."}],note:"Both options include the same features.",caps:[],gloss:[]}
+}
+}
+];
+
+/* 外部脚本(imgtext.js/atlas.js)未随附时的安全兜底，避免产品区整段渲染中断 */
+if(typeof IMGTXT==='undefined'){window.IMGTXT={};}
+if(typeof TX==='undefined'){window.TX={};}
+if(typeof FN==='undefined'){window.FN={};}
+if(typeof ATLAS==='undefined'){window.ATLAS=null;}
+
+let lang='zh-CN', current='xau', atlasCat=0;
+const U=(k)=>UI[lang][k]||UI['zh-CN'][k]||k;
+const TT=(p)=>p.t[lang]||p.t['zh-CN'];
+const esc=(t)=>{const d=document.createElement('div');d.textContent=(t==null?'':String(t));return d.innerHTML;};
+function toast(t){const e=document.getElementById('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2200);}
+function uiImg(p){
+  if(!p.uiKey)return '';
+  const src=`assets/${p.uiKey}_ui_${lang}.png?v=${IMG_VER}`;
+  const fallback=`assets/${p.uiKey}_ui_${lang==='zh-TW'?'zh-CN':'en'}.png?v=${IMG_VER}`;
+  return `<figure><img src="${src}" onerror="this.onerror=null;this.src='${fallback}'" alt="${esc(p.t[lang].name)} interface"><figcaption>${esc(p.t[lang].name)} · UI</figcaption></figure>`;
+}
+const IMT={"zh-CN":"图中文字译文","zh-TW":"圖中文字譯文","ko":"이미지 속 글자 번역","ja":"図内テキスト訳","en":"Text in image (translated)"};
+function imgLines(src){
+  const it=IMGTXT[src];if(!it)return null;
+  const lk=(l)=>l==='zh-CN'?'zh':l;
+  const L=lk(lang);
+  if(it.lines)return it.lines[L]||it.lines.zh||it.lines.en;
+  if(it.kind){
+    const LX=TX[L]||TX.en||{},out=[it.title[L]||it.title.en];
+    Object.keys(it.vals||{}).forEach(k=>{
+      let v=it.vals[k];
+      if(typeof v==='object') v=v[L]||v[lang]||v.en;
+      out.push((LX[k]||TX.en[k]||k)+': '+v);
+    });
+    if(it.foot)out.push(it.foot[L]||it.foot.en);
+    return out;
+  }
+  return null;
+}
+function fileRow(f){
+  const isLink=/^https?:/i.test(f.href);
+  const href=f.atlas?`${f.href}?lang=${lang}`:f.href;
+  const ext=isLink?'link':(href.split('?')[0].split('.').pop()||'').toLowerCase();
+  const cls=ext==='pdf'?'pdf':ext==='html'?'html':(ext==='jpg'||ext==='png')?'img':'';
+  const label=(ext==='html'||isLink)?U('open'):U('download');
+  const named=FN[f.n]||null;
+  const disp=(named&&named[lang])||f.n;
+  const dl=(named&&named.en)||f.n;
+  const s=f.atlas?`HTML · ${U('atlasFileS')}`:f.s;
+  return `<div class="file"><div class="ico ${cls}">${esc(ext.toUpperCase().slice(0,4))}</div><div class="meta"><div class="n">${esc(disp)}</div><div class="s">${esc(s)}</div></div><a href="${esc(href)}" ${(ext==='html'||isLink)?'target="_blank"':'download="'+esc(dl)+'"'}>${esc(label)}</a></div>`;
+}
+function eaRow(f,meta){
+  const ext=(f.n.split('.').pop()||'').toLowerCase();
+  const named=FN[f.n]||null;
+  const disp=(named&&named[lang])||f.n;
+  const dl=(named&&named.en)||f.n;
+  return `<div class="file"><div class="ico ${ext}">${esc(ext.toUpperCase().slice(0,4))}</div><div class="meta"><div class="n">${esc(disp)}</div><div class="s">${esc(f.s)}</div></div><a href="${esc(f.href)}" download="${esc(dl)}">${esc(U('download'))}</a></div>`;
+}
+function renderEa(p){
+  const t=TT(p);
+  let h=`<h2>${esc(t.eaTitle||U('files'))}</h2>`;
+  if(t.eaMeta)h+=`<p class="atlas-intro">${esc(t.eaMeta)}</p>`;
+  p.eaGroups.forEach(g=>{
+    const ln=(typeof g.langName==='object')?(g.langName[lang]||g.langName.en):g.langName;
+    h+=`<div class="ea-group"><div class="ea-lang">${esc(ln)}</div>`;
+    g.files.forEach(f=>{h+=eaRow(f,t.eaMeta);});
+    h+=`</div>`;
+  });
+  if(t.eaSource)h+=`<div class="note">${esc(t.eaSource)}</div>`;
+  if(t.eaRisk)h+=`<div class="note" style="border-color:#f0e2c4;background:#fffaf0;">${esc(t.eaRisk)}</div>`;
+  return h;
+}
+const RELOCALIZED={
+  'assets/xau_ui.jpg':'assets/xau_ui_{lang}.jpg',
+  'assets/nichao_ui.jpg':'assets/nichao_ui_{lang}.jpg',
+  'assets/bullet_4.jpg':'assets/bullet_4_{lang}.jpg',
+  'assets/bullet_5.jpg':'assets/bullet_5_{lang}.jpg',
+  'assets/bullet_10.jpg':'assets/bullet_10_{lang}.jpg',
+  'assets/cross_backtest.jpg':'assets/cross_backtest_{lang}.jpg',
+  'assets/cross_report.jpg':'assets/cross_report_{lang}.jpg',
+  'assets/nichao_report.jpg':'assets/nichao_report_{lang}.jpg',
+  'assets/xau_report.jpg':'assets/xau_report_{lang}.jpg',
+  'assets/cross_equity.jpg':'assets/cross_equity_{lang}.jpg',
+  'assets/xau_equity.jpg':'assets/xau_equity_{lang}.jpg',
+  'assets/bullet_7.jpg':'assets/bullet_7_{lang}.png',
+  'assets/bullet_8.jpg':'assets/bullet_8_{lang}.png',
+  'assets/bullet_12.jpg':'assets/bullet_12_{lang}.png',
+  'assets/bullet_14.jpg':'assets/bullet_14_{lang}.png',
+  'assets/bullet_16.jpg':'assets/bullet_16_{lang}.png',
+  'assets/bullet_18.jpg':'assets/bullet_18_{lang}.png',
+  'assets/cross_pricing.png':'assets/cross_pricing_{lang}.png'
+};
+const IMG_VER='14';
+function localizedSrc(src){
+  const tpl=RELOCALIZED[src];
+  if(!tpl)return src;
+  if(lang==='zh-CN')return src;
+  const s=tpl.replace('{lang}',lang);
+  return s+'?v='+IMG_VER;
+}
+function figureBlock(src,cap,gloss){
+  const isrc=localizedSrc(src);
+  let h=`<figure><img src="${esc(isrc)}" alt=""><figcaption>${esc(cap)}</figcaption></figure>`;
+  const lines=imgLines(src);
+  if(lines&&lines.length){h+=`<details class="imgtx" open><summary>${esc(IMT[lang]||IMT.en)}</summary><ul>`+lines.map(x=>`<li>${esc(x)}</li>`).join('')+`</ul></details>`;}
+  if(gloss&&gloss.length){h+=`<div class="terms"><b>${esc(U('terms'))}：</b>`+gloss.map(g=>{const pair=Array.isArray(g)?g:String(g).split('=');return `<span>${esc(pair[0])} → ${esc(pair[1]||'')}</span>`;}).join(' · ')+`</div>`;}
+  return h;
+}
+function renderProduct(p){
+  const t=TT(p);
+  let h=`<div class="prod-head"><div class="prod-kicker">${esc(p.code)}</div><h2 class="prod-title">${esc(t.name)}</h2><p class="prod-tag">${esc(t.tag)}</p><p class="prod-intro">${esc(t.intro)}</p></div>`;
+  h+=`<h2>${esc(U('features'))}</h2><div class="bullets">`+t.bullets.map(b=>`<div class="bullet">${esc(b)}</div>`).join('')+`</div>`;
+  h+=`<h2>${esc(U('performance'))}</h2><div class="stats">`+t.stats.map(s=>`<div class="stat"><span class="k">${esc(s[0])}</span><span class="v">${esc(s[1])}</span></div>`).join('')+`</div>`;
+  const ytRaw=(YT_LINKS[p.id]||{})[lang];
+  const ytIds=Array.isArray(ytRaw)?ytRaw:(ytRaw?[ytRaw]:[]);
+  if(ytIds.length)h+=`<h2>${esc(U('video'))}</h2>`+ytIds.map(id=>`<div class="yt-wrap"><iframe src="https://www.youtube.com/embed/${esc(id)}?rel=0&modestbranding=1&playsinline=1" title="${esc(U('video'))}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`).join('');
+  h+=uiImg(p);
+  if(p.figs&&p.figs.length){h+=`<h2>${esc(U('figures'))}</h2>`+p.figs.map((src,i)=>figureBlock(src,(t.caps&&t.caps[i])||'',t.gloss||[])).join('');}
+  if(p.id==='xau')h+=`<div class="note">${esc(U('trial'))}</div>`;
+  if(p.files&&p.files.length)h+=`<h2>${esc(p.filesTitle?(p.filesTitle[lang]||p.filesTitle.en):U('files'))}</h2>`+p.files.map(p.ea?eaRow:fileRow).join('');
+  if(p.eaGroups)h+=renderEa(p);
+  h+=`<h2>${esc(U('how'))}</h2><ol>`+t.how.map(x=>`<li>${esc(x)}</li>`).join('')+`</ol>`;
+  h+=`<h2>${esc(U('mtTitle'))}</h2><div class="linkrow">`+MT_LINKS.map(m=>`<a class="mtapp" href="${esc(m.href)}" download="${esc(m.file)}" rel="noopener"><img src="${esc(m.img)}" alt="${esc(m.label)}" title="${esc(m.label)}"></a>`).join('')+`</div>`;
+  h+=`<h2>${esc(U('plans'))}</h2><div class="plans">`+t.plans.map((q,i)=>`<div class="plan ${i%2?'gold':''}"><div class="tag">${esc(q.tag)}</div><div class="name">${esc(q.name)}</div><div class="price">${esc(q.price)}</div><small>${esc(q.note)}</small></div>`).join('')+`</div>`;
+  if(t.note)h+=`<div class="note">${esc(t.note)}</div>`;
+  if(p.atlas)h+=`<h2>${esc(U('atlasTitle'))}</h2><p class="atlas-intro">${esc(U('atlasIntro'))}</p><div class="atlas-tabs" id="atlasTabs"></div><div class="atlas-grid" id="atlasGrid"></div>`;
+  return `<section class="prod" id="sec-${p.id}" ${p.id===current?'':'hidden'}>${h}</section>`;
+}
+function renderNav(){
+  const el=document.getElementById('navIn');
+  el.innerHTML=P.map(p=>`<button data-sec="sec-${p.id}" data-product="${p.id}" class="${p.id===current?'on':''}">${esc(TT(p).name)}</button>`).join('')+`<button data-sec="secContact">${esc(U('navContact'))}</button>`;
+  el.querySelectorAll('button').forEach(b=>b.onclick=()=>{const id=b.dataset.product;if(id)setProduct(id,false);document.querySelectorAll('.nav-in button').forEach(x=>x.classList.toggle('on',x===b));document.getElementById(b.dataset.sec).scrollIntoView({behavior:'smooth',block:'start'});});
+}
+function renderSwitcher(){
+  const el=document.getElementById('switcher');
+  el.innerHTML=P.map(p=>`<button data-product="${p.id}" class="${p.id===current?'on':''}"><span>${esc(TT(p).name)}</span><small>${esc(p.code.split('·')[0].trim())}</small></button>`).join('');
+  el.querySelectorAll('button').forEach(b=>b.onclick=()=>{setProduct(b.dataset.product,true);document.getElementById('switcher').scrollIntoView({behavior:'smooth',block:'start'});});
+}
+function setProduct(id){
+  current=id;
+  P.forEach(p=>{const s=document.getElementById('sec-'+p.id);if(s)s.hidden=p.id!==id;});
+  document.querySelectorAll('[data-product]').forEach(x=>x.classList.toggle('on',x.dataset.product===id));
+  document.getElementById('barDownload').onclick=()=>{window.open(BROKERS[0].href,'_blank');};
+}
+function renderContact(){
+  const keys=CQ[lang]||CQ['zh-CN'];
+  document.getElementById('qrs').innerHTML=keys.map(k=>{const c=CONTACTS.find(x=>x.key===k);return `<div class="qr"><img src="${c.img}" alt="${c.key}"><div class="t">${c.label}</div><div class="id">${esc(c.id)}</div></div>`;}).join('');
+  document.getElementById('brokers').innerHTML=BROKERS.map(b=>`<div class="broker"><div class="bn">${esc(b.label)}</div><code>${esc(b.code)}</code><a href="${b.href}" target="_blank">${esc(U('open'))} →</a></div>`).join('');
+}
+function renderAtlas(){
+  const data=ATLAS?(ATLAS[lang]||ATLAS['zh-CN']):null;
+  const tabs=document.getElementById('atlasTabs'),grid=document.getElementById('atlasGrid');
+  if(!tabs||!grid||!data)return;
+  if(atlasCat>=data.length)atlasCat=0;
+  tabs.innerHTML='';
+  data.forEach((c,i)=>{const b=document.createElement('button');b.textContent=c.label;if(i===atlasCat)b.className='on';b.onclick=()=>{atlasCat=i;renderAtlas();};tabs.appendChild(b);});
+  grid.innerHTML='';
+  (data[atlasCat].cases||[]).forEach((sc,i)=>{
+    const card=document.createElement('div');card.className='sc tone-'+sc.tone;
+    let h=`<div class="sc-top"><span class="sc-num">${i+1}</span><span class="sc-label">${esc(sc.label)}</span><span class="dot b-${sc.tone}"></span></div>`;
+    h+=`<p class="sc-title">${esc(sc.title)}</p><span class="sc-verdict">${esc(sc.result)}</span>`;
+    if(sc.resultSub)h+=`<div class="sc-sub">${esc(sc.resultSub)}</div>`;
+    h+=`<div class="sc-detail"><div class="sc-nodes">`;
+    (sc.nodes||[]).forEach(n=>{h+=`<div class="sc-node"><span class="bar b-${n[2]}"></span><span class="k">${esc(n[0])}</span><span class="v">${esc(n[1])}</span></div>`;});
+    h+=`</div>`;
+    if(sc.facts&&sc.facts.length){h+=`<div class="sc-facts"><div class="sc-fact"><b>${esc(U('atlasFacts'))}</b></div>`;sc.facts.forEach(f=>{h+=`<div class="sc-fact"><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`;});h+=`</div>`;}
+    if(sc.guard)h+=`<div class="sc-guard"><b>${esc(U('atlasGuard'))}：</b>${esc(sc.guard)}</div>`;
+    h+=`</div>`;
+    card.innerHTML=h;card.onclick=()=>card.classList.toggle('open');grid.appendChild(card);
+  });
+}
+function apply(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-ui]').forEach(el=>{const k=el.dataset.ui;if(U(k))el.textContent=U(k);});
+  document.querySelectorAll('.langbar button').forEach(b=>b.classList.toggle('on',b.dataset.lang===lang));
+  document.getElementById('products').innerHTML=P.map(renderProduct).join('');
+  renderNav();renderSwitcher();renderContact();renderAtlas();setProduct(current);
+}
+document.querySelectorAll('.langbar button').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;atlasCat=0;apply();});
+document.getElementById('barContact').onclick=()=>document.getElementById('secContact').scrollIntoView({behavior:'smooth',block:'start'});
+function openModal(){document.getElementById('mask').classList.add('on');}
+function closeModal(){document.getElementById('mask').classList.remove('on');}
+function submitForm(){closeModal();toast(U('mOk'));}
+apply();
+</script>
+</body>
+</html>
