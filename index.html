@@ -283,6 +283,63 @@ const GRID_GLOSS=[
 {zh:"手动开仓后自动挂补仓单",ko:"수동 개장 후 자동 물타기",ja:"手動後の自動追加",tw:"手動開倉後自動掛補倉單",en:"Auto averaging after manual entry"}
 ];
 
+/* 百万引擎面板术语：中 / 韩 / 日 / 繁 / 英 对照 */
+const MILLION_GLOSS=[
+{zh:"信号核心",ko:"신호 코어",ja:"シグナルコア",tw:"信號核心",en:"Signal core"},
+{zh:"观望（弱趋势）",ko:"관망(약추세)",ja:"見送り(弱トレンド)",tw:"觀望（弱趨勢）",en:"Neutral (weak trend)"},
+{zh:"做多",ko:"롱(매수)",ja:"ロング",tw:"做多",en:"Long"},
+{zh:"做空",ko:"숏(매도)",ja:"ショート",tw:"做空",en:"Short"},
+{zh:"信号胜率",ko:"신호 승률",ja:"シグナル勝率",tw:"信號勝率",en:"Signal win rate"},
+{zh:"时间周期",ko:"시간대",ja:"時間足",tw:"時間週期",en:"Timeframe"},
+{zh:"趋势",ko:"추세",ja:"トレンド",tw:"趨勢",en:"Trend"},
+{zh:"震荡",ko:"횡보",ja:"レンジ",tw:"震盪",en:"Sideways range"},
+{zh:"偏多",ko:"약간 롱",ja:"やや強気",tw:"偏多",en:"Slightly bullish"},
+{zh:"偏空",ko:"약간 숏",ja:"やや弱気",tw:"偏空",en:"Slightly bearish"},
+{zh:"ADX 趋势强度",ko:"ADX 추세 강도",ja:"ADX トレンド強度",tw:"ADX 趨勢強度",en:"ADX trend strength"},
+{zh:"风险图",ko:"리스크 맵",ja:"リスクマップ",tw:"風險圖",en:"Risk map"},
+{zh:"五因子止损风险",ko:"5요인 손절 리스크",ja:"5因子損切りリスク",tw:"五因子止損風險",en:"5-factor stop risk"},
+{zh:"阻力位",ko:"저항선",ja:"抵抗線",tw:"阻力位",en:"Resistance"},
+{zh:"支撑位",ko:"지지선",ja:"支持線",tw:"支撐位",en:"Support"},
+{zh:"现价",ko:"현재가",ja:"現在値",tw:"現價",en:"Current price"},
+{zh:"执行台",ko:"실행 데스크",ja:"執行デスク",tw:"執行台",en:"Execution desk"},
+{zh:"管理中",ko:"관리 중",ja:"管理中",tw:"管理中",en:"In management"},
+{zh:"挂单价",ko:"대기 주문 가격",ja:"指値価格",tw:"掛單價",en:"Pending order price"},
+{zh:"每单止损",ko:"주문별 손절",ja:"注文ごとの損切り",tw:"每單止損",en:"Stop per order"},
+{zh:"浮盈",ko:"평가 손익",ja:"含み損益",tw:"浮盈",en:"Floating P/L"},
+{zh:"OMS 生命周期",ko:"OMS 라이프사이클",ja:"OMSライフサイクル",tw:"OMS生命週期",en:"OMS lifecycle"},
+{zh:"进场",ko:"진입",ja:"エントリー",tw:"進場",en:"Entry"},
+{zh:"减仓",ko:"감량",ja:"減量",tw:"減倉",en:"Partial close"},
+{zh:"保本",ko:"본절",ja:"損益分岐",tw:"保本",en:"Breakeven"},
+{zh:"追踪止损",ko:"트레일링 손절",ja:"トレーリングストップ",tw:"追蹤止損",en:"Trailing stop"},
+{zh:"最近操作",ko:"최근 작업",ja:"最近操作",tw:"最近操作",en:"Recent operations"},
+{zh:"信号引擎",ko:"신호 엔진",ja:"シグナルエンジン",tw:"信號引擎",en:"Signal engine"},
+{zh:"风控管理系统",ko:"리스크 관리 시스템",ja:"リスク管理システム",tw:"風控管理系統",en:"Risk management system"},
+{zh:"止损概率评分",ko:"손절 확률 평가",ja:"損切り確率評価",tw:"止損概率評分",en:"Stop-loss probability score"},
+{zh:"半自动",ko:"반자동",ja:"半自動",tw:"半自動",en:"Semi-auto"}
+];
+
+/* 壹钧绩鉴（账户复盘指标）术语：中 / 韩 / 日 / 繁 / 英 对照 */
+const REVIEW_GLOSS=[
+{zh:"复盘",ko:"복기",ja:"レビュー",tw:"覆盤",en:"Review"},
+{zh:"历史行情",ko:"과거 시세",ja:"過去の相場",tw:"歷史行情",en:"Past price action"},
+{zh:"历史走势",ko:"과거 흐름",ja:"過去の値動き",tw:"歷史走勢",en:"Price history"},
+{zh:"持仓表现",ko:"포지션 성과",ja:"ポジション成績",tw:"持倉表現",en:"Position performance"},
+{zh:"交易记录",ko:"거래 기록",ja:"取引記録",tw:"交易記錄",en:"Trade history"},
+{zh:"指标",ko:"지표",ja:"インジケーター",tw:"指標",en:"Indicator"},
+{zh:"K线图",ko:"캔들 차트",ja:"ローソク足チャート",tw:"K線圖",en:"Candlestick chart"},
+{zh:"图表",ko:"차트",ja:"チャート",tw:"圖表",en:"Chart"},
+{zh:"账户余额",ko:"계좌 잔고",ja:"口座残高",tw:"帳戶餘額",en:"Account balance"},
+{zh:"净值",ko:"순자산",ja:"純資産",tw:"淨值",en:"Equity"},
+{zh:"浮动盈亏",ko:"평가 손익",ja:"含み損益",tw:"浮動盈虧",en:"Floating P/L"},
+{zh:"已实现盈亏",ko:"실현 손익",ja:"実現損益",tw:"已實現盈虧",en:"Realized P/L"},
+{zh:"不自动交易",ko:"자동 거래 안 함",ja:"自動売買なし",tw:"不自動交易",en:"No auto trading"},
+{zh:"不替你操作账户",ko:"계좌를 대신 운용하지 않음",ja:"口座を代行操作しない",tw:"不替你操作帳戶",en:"Does not operate your account"},
+{zh:"技术指标",ko:"기술 지표",ja:"テクニカル指標",tw:"技術指標",en:"Technical indicator"},
+{zh:"挂载到图表",ko:"차트에 부착",ja:"チャートに読み込み",tw:"掛載到圖表",en:"Attach to chart"},
+{zh:"永久免费",ko:"영구 무료",ja:"永久無料",tw:"永久免費",en:"Free for lifetime"},
+{zh:"交易信号",ko:"거래 신호",ja:"売買シグナル",tw:"交易信號",en:"Trading signal"}
+];
+
 /* YouTube 教程视频链接：prodId -> {lang: videoId}。
    尚未上传/未公开的产品×语言留空，回填时在此补 videoId 即可。
    值可为单个视频号（字符串），也可为多条视频号（数组，用于百万引擎双播放框）。
@@ -369,6 +426,7 @@ id:"review",code:"YIJUN REVIEW · ACCOUNT REVIEW TOOL",ea:true,files:[
 {n:"壹钧绩鉴.ex5",s:"MT5",href:"https://github.com/joohebin/ea-releases/releases/download/review-v1.0.0/YIJUN_ReviewTool.ex5"},
 {n:"壹钧绩鉴.ex4",s:"MT4",href:"https://github.com/joohebin/ea-releases/releases/download/review-v1.0.0/YIJUN_ReviewTool.ex4"}
 ],
+glossTable:true,
 t:{
 "zh-CN":{name:"壹钧绩鉴",tag:"账户复盘工具 · 不替你操作账户",intro:"一款 MT4/MT5 通用的账户复盘指标，用来回看历史行情与持仓表现；它不替你下单、不自动交易。免费领取，永久免费使用。",bullets:["MT4 / MT5 通用，复盘查看历史走势与交易记录","只做复盘展示，不自动开平仓、不干预账户","以指标形式加载到 K 线图，双击即可查看","永久免费使用，更新联系 QQ：1804598873"],stats:[["工具类型","账户复盘指标"],["适用平台","MT4 / MT5"],["加载方式","挂入 K 线图"],["费用","免费 · 永久使用"]],how:["MT4：文件 → 打开数据文件夹 → MQL4 → Indicators，导入「壹钧绩鉴.ex4」，重启 MT4。","MT5：文件 → 打开数据文件夹 → MQL5 → Indicators，导入「壹钧绩鉴.ex5」，重启 MT5。","在导航器 → 技术指标中找到「壹钧绩鉴」，双击加载到 K 线图即可查看。","版本更新请联系 QQ：1804598873；本工具永久免费使用。"],plans:[{tag:"免费领取",name:"复盘工具",price:"免费",note:"永久免费使用；更新请联系 QQ 1804598873。"}],eaTitle:"下载工具",eaMeta:"版本 v1.0.0 · 更新 2026-12-13 · 适用 MT4 / MT5",eaSource:"仅提供编译后的指标文件，不提供源码。",eaRisk:"风险提示：复盘工具不产生交易信号，历史走势不代表未来结果，请理性看待。",note:"本工具为复盘指标，不替你操作账户，不构成任何交易建议。",caps:[],gloss:[]},
 "zh-TW":{name:"壹鈞績鑑",tag:"帳戶復盤工具 · 不替你操作帳戶",intro:"一款 MT4/MT5 通用的帳戶復盤指標，用來回看歷史行情與持倉表現；它不替你下單、不自動交易。免費領取，永久免費使用。",bullets:["MT4 / MT5 通用，復盤查看歷史走勢與交易記錄","只做復盤展示，不自動開平倉、不干預帳戶","以指標形式掛載到 K 線圖，雙擊即可查看","永久免費使用，更新聯繫 QQ：1804598873"],stats:[["工具類型","帳戶復盤指標"],["適用平台","MT4 / MT5"],["掛載方式","掛入 K 線圖"],["費用","免費 · 永久使用"]],how:["MT4：檔案 → 開啟資料夾 → MQL4 → Indicators，導入「壹鈞績鑑.ex4」，重啟 MT4。","MT5：檔案 → 開啟資料夾 → MQL5 → Indicators，導入「壹鈞績鑑.ex5」，重啟 MT5。","於導航器 → 技術指標找到「壹鈞績鑑」，雙擊掛載到 K 線圖即可查看。","版本更新請聯繫 QQ：1804598873；本工具永久免費使用。"],plans:[{tag:"免費領取",name:"復盤工具",price:"免費",note:"永久免費使用；更新請聯繫 QQ 1804598873。"}],eaTitle:"下載工具",eaMeta:"版本 v1.0.0 · 更新 2026-12-13 · 適用 MT4 / MT5",eaSource:"僅提供編譯後的指標檔案，不提供原始碼。",eaRisk:"風險提示：復盤工具不產生交易訊號，歷史走勢不代表未來結果，請理性看待。",note:"本工具為復盤指標，不替你操作帳戶，不構成任何交易建議。",caps:[],gloss:[]},
@@ -395,7 +453,7 @@ eaGroups:[
 {n:"YIJUN_MillionEngine_KR.ex4",s:"MT4 · EA",href:"https://github.com/joohebin/ea-releases/releases/download/v1.0.0/YIJUN_MillionEngine_KR.ex4"},
 {n:"YIJUN_MillionEngine_KR.ex5",s:"MT5 · EA",href:"https://github.com/joohebin/ea-releases/releases/download/v1.0.0/YIJUN_MillionEngine_KR.ex5"}]}
 ],
-figs:[],atlas:true,uiKey:"million",specs:SPEC_SYMBOLS,
+figs:[],atlas:true,uiKey:"million",specs:SPEC_SYMBOLS,glossTable:true,
 t:{
 "zh-CN":{name:"百万引擎",tag:"您只负责入场，剩下的交给系统",intro:"半自动量化交易软件，由入场信号引擎、壹钧 OMS 风控管理系统、5 因子止损概率评分三部分组成。",bullets:["入场信号引擎 · 胜率高达 75% 以上","壹钧 OMS 风控管理系统","止损风险 · 5 因子止损概率评分","人机边界清楚：软件不预测行情、不替客户决定方向"],stats:[["信号胜率","75%+"],["核心模块","3 部分"],["情景示例","45 种"],["执行方式","半自动"]],how:["注册账户并完成授权后下载安装包。","MT4/MT5：文件 → 打开数据文件夹 → MQL4/MQL5 → Experts。","把安装文件放入 Experts 文件夹。","重启 MT4/MT5，在专家列表启用。"],plans:[{tag:"个人授权",name:"直接授权",price:"899 美金",note:"一次购买，永久软件授权，无需更换现有账户。"},{tag:"账户合作",name:"账户合作授权",price:"1,000 美金以上",note:"完成开户与资金配置 → 开通授权 → 完成 10–15 次有效操作升级永久授权。"}],note:"两种方式，软件功能一致；直接授权不受账户合作条件限制。",eaTitle:"下载程序",eaMeta:"版本 v1.0.0 · 更新 2026-12-13 · 适用 MT4 / MT5",eaSource:"仅提供编译后的程序文件，不提供源码。",eaRisk:"风险提示：交易 EA 不保证盈利，请先在模拟账户测试，所有交易风险由您自行承担。",caps:[],gloss:[]},
 "zh-TW":{name:"百萬引擎",tag:"您只負責進場，剩下的交給系統",intro:"半自動量化交易軟體，由進場訊號引擎、壹鈞 OMS 風控管理系統、5 因子停損機率評分三部分組成。",bullets:["進場訊號引擎 · 勝率高達 75% 以上","壹鈞 OMS 風控管理系統","停損風險 · 5 因子停損機率評分","人機邊界清楚"],stats:[["訊號勝率","75%+"],["核心模組","3 部分"],["情境範例","45 種"],["執行方式","半自動"]],how:["註冊帳號並完成授權後下載安裝檔。","MT4/MT5：檔案 → 開啟資料夾 → MQL4/MQL5 → Experts。","放入 Experts 資料夾。","重啟 MT4/MT5 並啟用。"],plans:[{tag:"個人授權",name:"直接授權",price:"899 美金",note:"一次購買，永久授權。"},{tag:"帳戶合作",name:"帳戶合作授權",price:"1,000 美金以上",note:"完成指定操作升級永久授權。"}],note:"兩種方式軟體功能一致。",eaTitle:"下載程式",eaMeta:"版本 v1.0.0 · 更新 2026-12-13 · 適用 MT4 / MT5",eaSource:"僅提供編譯後的程式檔案，不提供原始碼。",eaRisk:"風險提示：交易 EA 不保證盈利，請先在模擬帳戶測試，所有交易風險由您自行承擔。",caps:[],gloss:[]},
@@ -533,9 +591,10 @@ function specTable(p){
   }).join('');
   return `<h2>${esc(U('specTitle'))}</h2><div class="spec-wrap"><table class="spec-table"><thead><tr>${head.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div><p class="spec-note">${esc(U('specNote'))}</p>`;
 }
-function glossTable(){
+function glossTable(p){
+  const GLOSS={grid:GRID_GLOSS,me:MILLION_GLOSS,review:REVIEW_GLOSS}[p.id]||GRID_GLOSS;
   const cols=[["zh","中文"],["ko","한국어"],["ja","日本語"],["tw","繁體"],["en","EN"]];
-  const rows=GRID_GLOSS.map(r=>`<tr>${cols.map(c=>`<td>${esc(r[c[0]])}</td>`).join('')}</tr>`).join('');
+  const rows=GLOSS.map(r=>`<tr>${cols.map(c=>`<td>${esc(r[c[0]])}</td>`).join('')}</tr>`).join('');
   return `<h2>${esc(U('glossTitle'))}</h2><div class="spec-wrap"><table class="spec-table gloss-table"><thead><tr>${cols.map(c=>`<th>${esc(c[1])}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 function renderProduct(p){
@@ -544,7 +603,7 @@ function renderProduct(p){
   h+=`<h2>${esc(U('features'))}</h2><div class="bullets">`+t.bullets.map(b=>`<div class="bullet">${esc(b)}</div>`).join('')+`</div>`;
   h+=`<h2>${esc(U('performance'))}</h2><div class="stats">`+t.stats.map(s=>`<div class="stat"><span class="k">${esc(s[0])}</span><span class="v">${esc(s[1])}</span></div>`).join('')+`</div>`;
   if(p.specs&&p.specs.length)h+=specTable(p);
-  if(p.glossTable)h+=glossTable();
+  if(p.glossTable)h+=glossTable(p);
   const ytRaw=(YT_LINKS[p.id]||{})[lang];
   const ytIds=Array.isArray(ytRaw)?ytRaw:(ytRaw?[ytRaw]:[]);
   if(ytIds.length)h+=`<h2>${esc(U('video'))}</h2>`+ytIds.map(id=>`<div class="yt-wrap"><iframe src="https://www.youtube.com/embed/${esc(id)}?rel=0&modestbranding=1&playsinline=1" title="${esc(U('video'))}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`).join('');
