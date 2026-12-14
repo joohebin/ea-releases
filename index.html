@@ -340,6 +340,88 @@ const REVIEW_GLOSS=[
 {zh:"交易信号",ko:"거래 신호",ja:"売買シグナル",tw:"交易信號",en:"Trading signal"}
 ];
 
+/* XAUUSD 摆动突破 面板/报告术语：中 / 韩 / 日 / 繁 / 英 对照 */
+const XAU_GLOSS=[
+{zh:"挂单型全自动",ko:"대기주문 완전자동",ja:"指値注文の完全自動",tw:"掛單型全自動",en:"Pending-order fully auto"},
+{zh:"保本触发价",ko:"손익분기 가격",ja:"損益分岐価格",tw:"保本觸發價",en:"Breakeven trigger"},
+{zh:"移动止损",ko:"트레일링 손절",ja:"トレーリングストップ",tw:"移動止損",en:"Trailing stop"},
+{zh:"挂单到期时间",ko:"주문 만료 시간",ja:"注文有効期限",tw:"掛單到期時間",en:"Order expiry"},
+{zh:"胜率",ko:"승률",ja:"勝率",tw:"勝率",en:"Win rate"},
+{zh:"回测区间",ko:"백테스트 기간",ja:"バックテスト期間",tw:"回測區間",en:"Backtest period"},
+{zh:"真实 ticks",ko:"실제 틱",ja:"実ティック",tw:"真實 ticks",en:"Real ticks"},
+{zh:"总成交（成交笔数）",ko:"총 체결",ja:"総約定数",tw:"總成交（成交筆數）",en:"Total trades"},
+{zh:"本金（初始入金）",ko:"원금(초기 입금)",ja:"元本(初期入金)",tw:"本金（初始入金）",en:"Starting balance"},
+{zh:"净盈利（总净盈利）",ko:"순수익(총 순수익)",ja:"純利益(総純利益)",tw:"淨盈利（總淨盈利）",en:"Net profit"},
+{zh:"盈利因子 PF",ko:"수익 인자 PF",ja:"利益ファクター PF",tw:"盈利因子 PF",en:"Profit factor"},
+{zh:"最大净值亏损（最大回撤）",ko:"최대 자산 손실(최대 낙폭)",ja:"最大資産損失(最大DD)",tw:"最大淨值虧損（最大回撤）",en:"Max equity drawdown"},
+{zh:"保证金水平（预付款维持率）",ko:"증거금 수준(예비금 유지율)",ja:"証拠水準(預金維持率)",tw:"保證金水準（預付款維持率）",en:"Margin level"},
+{zh:"毛利",ko:"총수익(毛利)",ja:"粗利",tw:"毛利",en:"Gross profit"},
+{zh:"毛损",ko:"총손실(毛損)",ja:"粗損",tw:"毛損",en:"Gross loss"},
+{zh:"挂单价",ko:"대기 주문 가격",ja:"指値価格",tw:"掛單價",en:"Pending order price"},
+{zh:"持仓时长",ko:"보유 시간",ja:"保有時間",tw:"持倉時長",en:"Holding time"},
+{zh:"数据质量",ko:"데이터 품질",ja:"データ品質",tw:"數據質量",en:"Data quality"}
+];
+
+/* 多币种交叉盘 面板术语：中 / 韩 / 日 / 繁 / 英 对照 */
+const CROSS_GLOSS=[
+{zh:"网格篮子 C2",ko:"그리드 바스켓 C2",ja:"グリッドバスケット C2",tw:"網格籃子 C2",en:"Grid basket C2"},
+{zh:"摆动突破",ko:"스윙 돌파",ja:"スイング突破",tw:"擺動突破",en:"Swing breakout"},
+{zh:"止盈止损",ko:"익절·손절",ja:"利確・損切り",tw:"止盈止損",en:"Take profit & stop loss"},
+{zh:"网格",ko:"그리드",ja:"グリッド",tw:"網格",en:"Grid"},
+{zh:"马丁",ko:"마틴",ja:"マーチン",tw:"馬丁",en:"Martingale"},
+{zh:"抗单（扛仓）",ko:"항복(버티기)",ja:"耐える",tw:"抗單（扛倉）",en:"Averaging down"},
+{zh:"隔夜（过夜）",ko:"오버나이트",ja:"オーバーナイト",tw:"隔夜（過夜）",en:"Overnight"},
+{zh:"风控底线",ko:"리스크 기준",ja:"リスク基準",tw:"風控底線",en:"Risk baseline"},
+{zh:"盈利因子 PF",ko:"수익 인자 PF",ja:"利益ファクター PF",tw:"盈利因子 PF",en:"Profit factor"},
+{zh:"最大净值亏损（回撤）",ko:"최대 자산 손실(낙폭)",ja:"最大資産損失(DD)",tw:"最大淨值虧損（回撤）",en:"Max equity drawdown"},
+{zh:"保证金水平",ko:"증거금 수준",ja:"証拠水準",tw:"保證金水準",en:"Margin level"},
+{zh:"复制跟随",ko:"복사 팔로우",ja:"コピーフォロー",tw:"複製跟隨",en:"Copy follow"},
+{zh:"授权周期",ko:"라이선스 기간",ja:"ライセンス期間",tw:"授權週期",en:"Licence period"},
+{zh:"开仓手数",ko:"진입 랏 수량",ja:"新規ロット数",tw:"開倉手數",en:"Entry lot size"},
+{zh:"信号账户",ko:"신호 계정",ja:"シグナル口座",tw:"信號賬戶",en:"Signal account"},
+{zh:"净值曲线",ko:"자산 곡선",ja:"資産曲線",tw:"淨值曲線",en:"Equity curve"}
+];
+
+/* 逆潮深跌 面板术语：中 / 韩 / 日 / 繁 / 英 对照 */
+const NICHAO_GLOSS=[
+{zh:"波动闸门",ko:"변동성 게이트",ja:"ボラティリティゲート",tw:"波動閘門",en:"Volatility gate"},
+{zh:"变绿（符合开仓条件）",ko:"초록(진입 조건 충족)",ja:"グリーン(条件成立)",tw:"變綠（符合開倉條件）",en:"Green (conditions met)"},
+{zh:"入场过滤",ko:"진입 필터",ja:"エントリーフィルター",tw:"入場過濾",en:"Entry filter"},
+{zh:"持仓上限（最大单数）",ko:"보유 한도(최대 주문 수)",ja:"保有上限(最大件数)",tw:"持倉上限（最大單數）",en:"Position cap"},
+{zh:"高频短持仓",ko:"고빈도·단기 보유",ja:"高頻度・短期保有",tw:"高頻短持倉",en:"High-frequency short hold"},
+{zh:"佣金（手续费）",ko:"수수료",ja:"手数料",tw:"佣金（手續費）",en:"Commission"},
+{zh:"止损",ko:"손절",ja:"損切り",tw:"止損",en:"Stop loss"},
+{zh:"保证金水平",ko:"증거금 수준",ja:"証拠水準",tw:"保證金水準",en:"Margin level"},
+{zh:"交易次数",ko:"거래 횟수",ja:"エントリー数",tw:"交易次數",en:"Total entries"},
+{zh:"最大净值亏损（回撤）",ko:"최대 자산 손실(낙폭)",ja:"最大資産損失(DD)",tw:"最大淨值虧損（回撤）",en:"Max equity drawdown"},
+{zh:"风控线",ko:"리스크 라인",ja:"リスク線",tw:"風控線",en:"Risk line"},
+{zh:"开仓手数",ko:"진입 랏 수량",ja:"新規ロット数",tw:"開倉手數",en:"Entry lot size"},
+{zh:"不挑行情",ko:"시장 무관",ja:"相場を選ばない",tw:"不挑行情",en:"Market-neutral"},
+{zh:"平均持仓",ko:"평균 보유 시간",ja:"平均保有時間",tw:"平均持倉",en:"Average hold time"}
+];
+
+/* 单发子弹 面板术语：中 / 韩 / 日 / 繁 / 英 对照 */
+const BULLET_GLOSS=[
+{zh:"一单一结",ko:"1건씩 청산",ja:"1件決済",tw:"一單一結",en:"One-trade close"},
+{zh:"顺势动量突破",ko:"순행 모멘텀 돌파",ja:"順張りモメンタム突破",tw:"順勢動量突破",en:"Trend-momentum breakout"},
+{zh:"吊灯追踪",ko:"트레일링(체이스)",ja:"トレーリング",tw:"吊燈追蹤",en:"Chandelier trailing"},
+{zh:"首减仓手数",ko:"첫 감량 수량",ja:"初回減量ロット",tw:"首減倉手數",en:"First-reduction lot"},
+{zh:"三级追踪",ko:"3단 트레일링",ja:"3段トレーリング",tw:"三級追蹤",en:"3-stage trailing"},
+{zh:"ATR 动态止损",ko:"ATR 동적 손절",ja:"ATR動的損切り",tw:"ATR 動態止損",en:"ATR dynamic stop"},
+{zh:"连亏冷却",ko:"연패 쿨링",ja:"連敗クール",tw:"連虧冷卻",en:"Loss cooldown"},
+{zh:"风控线",ko:"리스크 라인",ja:"リスク線",tw:"風控線",en:"Risk line"},
+{zh:"复制跟随",ko:"복사 팔로우",ja:"コピーフォロー",tw:"複製跟隨",en:"Copy follow"},
+{zh:"胜率",ko:"승률",ja:"勝率",tw:"勝率",en:"Win rate"},
+{zh:"日均单数",ko:"일일 건수",ja:"1日件数",tw:"日均單數",en:"Trades per day"},
+{zh:"最大回撤",ko:"최대 낙폭",ja:"最大DD",tw:"最大回撤",en:"Max drawdown"},
+{zh:"月化收益",ko:"월 수익률",ja:"月利",tw:"月化收益",en:"Monthly return"},
+{zh:"五策略组合",ko:"5전략 조합",ja:"5戦略チーム",tw:"五策略組合",en:"Five-strategy team"},
+{zh:"OMS 生命周期",ko:"OMS 라이프사이클",ja:"OMSライフサイクル",tw:"OMS生命週期",en:"OMS lifecycle"},
+{zh:"模块开关",ko:"모듈 스위치",ja:"モジュール切替",tw:"模組開關",en:"Module switch"},
+{zh:"信号源账户",ko:"신호 소스 계정",ja:"シグナル源口座",tw:"信號源賬戶",en:"Signal source account"},
+{zh:"浮动盈亏",ko:"평가 손익",ja:"含み損益",tw:"浮動盈虧",en:"Floating P/L"}
+];
+
 /* YouTube 教程视频链接：prodId -> {lang: videoId}。
    尚未上传/未公开的产品×语言留空，回填时在此补 videoId 即可。
    值可为单个视频号（字符串），也可为多条视频号（数组，用于百万引擎双播放框）。
@@ -361,6 +443,7 @@ id:"xau",code:"XAUUSD SWING BREAKOUT",ea:true,files:[
 {n:"壹钧摆动突破_授权版.ex4",s:"MT4 · EA",href:"https://github.com/joohebin/ea-releases/releases/download/xau-v1.0.0/YIJUN_XAUUSD_SwingBreakout.ex4"}],
 figs:["assets/xau_report.jpg","assets/xau_equity.jpg","assets/xau_ui.jpg"],
 download:"https://github.com/joohebin/ea-releases/releases/download/xau-v1.0.0/YIJUN_XAUUSD_SwingBreakout.ex4",
+glossTable:true,
 t:{
 "zh-CN":{name:"XAUUSD 摆动突破",tag:"挂单型全自动 · 56 个月 PF 1.66",intro:"黄金专属挂单程序。单张止损约 $45（每 0.01 手），到保本触发价后自动挪止损；挂单自带到期时间，到期自动失效。单子胜率 71%，5 个年份全部盈利，全程不用盯盘。",bullets:["挂单型全自动，56 个月 PF 1.66","单张止损约 $45 / 0.01 手，保本后自动挪止损","挂单自带到期时间，到期自动失效","单子胜率 71%，5 个年份全部盈利","持仓最长 7.5 天，中位数 57 分钟，不用盯盘"],stats:[["本金","$10,000"],["净盈利","$130,771.23"],["最大净值回撤","25.20%"],["回测区间","2022.03.08–2026.11.05"],["数据质量","100% 真实 ticks"],["总成交","5,076"]],how:["挂在 XAUUSD 图表。","填写授权码（16 位，一账号一码，必填）。","每张手数默认 0.01，同一位置最多 8 张一起成交；面板缩放 100%。","MT4 放 ex4，MT5 放 ex5 到 MQL4/MQL5 → Experts，启用算法交易。"],plans:[{tag:"今日福利",name:"7 天试用版",price:"免费申请",note:"MT4 / MT5 皆可，优选 MT5。请扫码联系我领取。"},{tag:"正式授权",name:"软件授权",price:"咨询报价",note:"按周期授权，含授权码与安装指导。"}],note:"回测报告中 130,771.23 为「总净盈利」；页面按「本金 10,000 · 净盈利 130,771.23」表述。",caps:["MT4 回测报告：初始入金、总净盈利、PF、最大净值亏损。","累计净值曲线。","EA 面板：授权到期、持仓/挂单、风险预览。"],gloss:["初始入金=本金","总净盈利=净收益","最大净值亏损=最大回撤","预付款维持率=保证金水平"]},
 "zh-TW":{name:"XAUUSD 擺動突破",tag:"掛單型全自動 · 56 個月 PF 1.66",intro:"黃金專屬掛單程式。單張停損約 $45（每 0.01 手），到保本觸發價後自動挪停損；掛單自帶到期時間，到期自動失效。勝率 71%，5 個年份全部獲利，全程不用盯盤。",bullets:["掛單型全自動，56 個月 PF 1.66","單張停損約 $45 / 0.01 手，保本後自動挪停損","掛單自帶到期時間，到期自動失效","勝率 71%，5 個年份全部獲利","最長持倉 7.5 天，中位數 57 分鐘"],stats:[["本金","$10,000"],["淨獲利","$130,771.23"],["最大淨值回撤","25.20%"],["區間","2022.03.08–2026.11.05"],["數據","100% 真實 ticks"],["總成交","5,076"]],how:["掛在 XAUUSD 圖表。","填寫授權碼（16 位，一帳號一碼）。","每張手數預設 0.01，同價最多 8 張；面板縮放 100%。","MT4 用 ex4，MT5 用 ex5，放進 Experts 並啟用演算法交易。"],plans:[{tag:"今日福利",name:"7 天試用版",price:"免費申請",note:"MT4 / MT5 皆可，優選 MT5。請掃碼聯繫我領取。"},{tag:"正式授權",name:"軟體授權",price:"諮詢報價",note:"含授權碼與安裝指導。"}],note:"報告中 130,771.23 為總淨獲利。",caps:["MT4 回測報告。","累計淨值曲線。","EA 面板與風險預覽。"],gloss:["初始入金=本金","總淨獲利=淨收益","最大淨值虧損=最大回撤"]},
@@ -381,6 +464,7 @@ eaGroups:[
 ],
 figs:["assets/cross_backtest.jpg","assets/cross_report.jpg","assets/cross_equity.jpg","assets/cross_pricing.png"],
 download:"https://github.com/joohebin/ea-releases/releases/download/cross-v1.0.0/YIJUN_CrossBasket_AUDCAD_C2.ex4",
+glossTable:true,
 t:{
 "zh-CN":{name:"多币种交叉盘",tag:"AUDCAD 网格 C2 与 USDJPY 摆动突破",intro:"多币种交叉盘组合，含 AUDCAD 网格篮子 C2 与 USDJPY 摆动突破两套程序。每单带止盈止损，无网格、马丁、抗单，不过夜。",bullets:["AUDCAD 网格篮子 C2 与 USDJPY 摆动突破","每单带止盈止损，统一风控底线","大小体量账户都适用","无网格 · 无马丁 · 无抗单 · 不隔夜"],stats:[["本金","$2,000"],["净盈利","$12,580.02"],["PF","2.43"],["最大净值亏损","9.71%"],["周期","56 个月"],["预付款维持率","602.04%"]],how:["把 ex5 放 MT5、ex4 放 MT4 的 MQL4/MQL5 → Experts。","在 AUDCAD 或 USDJPY 图表加载 EA，启用算法交易。","填授权码（16 位，一账号一码）。","每单手数默认 0.01，面板缩放默认 110，其余保持默认。"],plans:[{tag:"软件授权",name:"月度 / 季度 / 年度",price:"$299 / $899 / $2,399",note:"对应 1 个月 / 1 季度 / 1 年，按周期授权。"},{tag:"复制跟随",name:"新注册账户",price:"3 / 7",note:"需先通过风险认知与适配评估。"}],note:"风控底线：无网格、无马丁、无抗单、不隔夜、每单硬止损。",eaTitle:"下载程序",eaMeta:"版本 v1.0.0 · 更新 2026-12-13 · 适用 MT4 / MT5",eaSource:"仅提供编译后的程序文件，不提供源码。",eaRisk:"风险提示：交易 EA 不保证盈利，请先在模拟账户测试，所有交易风险由您自行承担。",caps:["信号账户回测统计与资金曲线。","MT4 回测报告。","净值曲线。","合作路径与价格海报。"],gloss:["总盈利=净收益","盈利因子=PF","已平仓最深回撤=最大回撤","量化模型=EA程序"]},
 "zh-TW":{name:"多幣種交叉盤",tag:"AUDCAD 網格 C2 與 USDJPY 擺動突破",intro:"多幣種交叉盤組合，含 AUDCAD 網格籃子 C2 與 USDJPY 擺動突破兩套程式。每單帶止盈止損，無網格、馬丁、抗單，不過夜。",bullets:["AUDCAD 網格籃子 C2 與 USDJPY 擺動突破","每單帶止盈止損，統一風控底線","大小體量帳號皆適用","無網格 · 無馬丁 · 無抗單 · 不隔夜"],stats:[["本金","$2,000"],["淨獲利","$12,580.02"],["PF","2.43"],["最大淨值虧損","9.71%"],["週期","56 個月"],["保證金水準","602.04%"]],how:["ex5 放 MT5，ex4 放 MT4 的 Experts。","在 AUDCAD 或 USDJPY 圖表掛載 EA，啟用演算法交易。","填寫 16 位授權碼。","手數預設 0.01，面板縮放 110，其餘預設。"],plans:[{tag:"軟體授權",name:"月 / 季 / 年",price:"$299 / $899 / $2,399",note:"依週期授權。"},{tag:"複製跟隨",name:"新註冊帳戶",price:"3 / 7",note:"需先通過風險認知與適配評估。"}],note:"風控底線：無網格、無馬丁、無抗單、不隔夜、每單硬停損。",eaTitle:"下載程式",eaMeta:"版本 v1.0.0 · 更新 2026-12-13 · 適用 MT4 / MT5",eaSource:"僅提供編譯後的程式檔案，不提供原始碼。",eaRisk:"風險提示：交易 EA 不保證盈利，請先在模擬帳戶測試，所有交易風險由您自行承擔。",caps:["回測統計與資金曲線。","MT4 報告。","淨值曲線。","合作路徑與價格。"],gloss:["總盈利=淨收益","盈利因子=PF","最大回撤=最大虧損"]},
@@ -395,6 +479,7 @@ id:"nichao",code:"COUNTER-TREND DEEP DIP",ea:true,files:[
 {n:"逆潮深跌_授权版.ex4",s:"MT4 · EA",href:"https://github.com/joohebin/ea-releases/releases/download/nichao-v1.0.0/YIJUN_CounterTrend_DeepDip.ex4"}],
 figs:["assets/nichao_report.jpg","assets/nichao_ui.jpg"],
 download:"https://github.com/joohebin/ea-releases/releases/download/nichao-v1.0.0/YIJUN_CounterTrend_DeepDip.ex4",
+glossTable:true,
 t:{
 "zh-CN":{name:"逆潮深跌",tag:"XAUUSD 高频做佣金 · 不伤本",intro:"稳定产手续费，不挑行情，平均持仓 3 分钟。57 个月开仓 14,157 次，PF 1.07。自带波动闸门，变绿符合条件才会开仓，不符合则禁止入场。",bullets:["稳定产手续费，不挑行情","平均持仓 3 分钟","57 个月开仓 14,157 次，PF 1.07","默认最大 3 单持仓，可自行改到 10 单","波动闸门变绿才开仓，不符合禁止入场"],stats:[["本金","$5,000"],["净盈利","$6,821.50"],["PF","1.07"],["最大净值亏损","13.37%"],["交易次数","14,157"],["预付款维持率","5127.78%"]],how:["把 ex5 放 MT5、ex4 放 MT4 的 Experts 文件夹。","挂载到 XAUUSD 图表，启用算法交易。","参数建议按默认：最大 3 单持仓，最大可改到 10 单。","等待波动闸门变绿后自动开仓。"],plans:[{tag:"软件授权",name:"授权与佣金方案",price:"咨询报价",note:"具体授权周期与佣金方案请扫码咨询。"}],note:"5K 本金、风控线 50%、做 0.05 手的示例：净盈利 6,821 美元，另产生约 707.85 手交易量。",caps:["MT4 回测报告。","EA 面板：波动闸门、持仓上限与运行状态。"],gloss:["波动闸门=入场过滤条件","变绿=符合开仓条件","每单手数=仓位大小"]},
 "zh-TW":{name:"逆潮深跌",tag:"XAUUSD 高頻做佣金 · 不傷本",intro:"穩定產手續費，不挑行情，平均持倉 3 分鐘。57 個月開倉 14,157 次，PF 1.07。自帶波動閘門，變綠符合條件才開倉。",bullets:["穩定產手續費，不挑行情","平均持倉 3 分鐘","57 個月 14,157 次，PF 1.07","預設最多 3 單，可改到 10 單","波動閘門變綠才開倉"],stats:[["本金","$5,000"],["淨獲利","$6,821.50"],["PF","1.07"],["最大淨值虧損","13.37%"],["交易次數","14,157"],["保證金水準","5127.78%"]],how:["ex5 放 MT5，ex4 放 MT4 的 Experts。","掛在 XAUUSD 圖表並啟用演算法交易。","參數建議預設最多 3 單，最大可改 10 單。","等波動閘門變綠自動開倉。"],plans:[{tag:"軟體授權",name:"授權與傭金方案",price:"諮詢報價",note:"請掃碼諮詢。"}],note:"5K 本金、風控線 50%、0.05 手範例：淨獲利 6,821 美元。",caps:["MT4 回測報告。","EA 面板：波動閘門與持倉上限。"],gloss:["波動閘門=進場過濾","變綠=符合開倉條件"]},
@@ -413,6 +498,7 @@ eaGroups:[
 ],
 figs:["assets/bullet_4.jpg","assets/bullet_5.jpg","assets/bullet_7.jpg","assets/bullet_8.jpg","assets/bullet_10.jpg","assets/bullet_12.jpg","assets/bullet_14.jpg","assets/bullet_16.jpg","assets/bullet_18.jpg"],
 download:"assets/bullet_report.html",
+glossTable:true,
 t:{
 "zh-CN":{name:"单发子弹",tag:"不是一个按钮，是一支系统小队",intro:"一单一结、顺势动量突破策略。每天平均 2–5 单，胜率 77.67%；过去 24 个月实盘最大回撤约 18.2%，不复利月化约 9–11%。不马丁、不网格、不过夜、不扛仓。",bullets:["一单一结，顺势动量突破","每天平均 2–5 单，胜率 77.67%","24 个月实盘最大回撤约 18.2%，不复利月化约 9–11%","5K 本例：首开 0.03–0.06 手 → +$12 价差自动减半 → 三级吊灯追踪，最高吃到 $80 价差","每单 ATR 动态止损（$18–24 封顶），每套连亏 2 单冷却 12 小时","不马丁｜不网格｜不过夜｜不扛仓"],stats:[["胜率","77.67%"],["日均单数","2–5"],["最大回撤","约 18.2%"],["不复利月化","9–11%"],["观察期","24 个月"],["止损","ATR $18–24"]],how:["文件 → 打开数据文件夹，进入 MQL4/MQL5 → Experts，把 EA 复制进去。","导航窗口「EA交易」右键刷新，把 EA 拖到 XAUUSD 图表。","勾选「允许算法交易/自动交易」，填入 16 位授权码（一账号一码，必填）。","按需设置开仓手数、首减仓手数与六个模块开关，其余保持默认。","面板按五个程序分行显示各程序持仓与浮盈亏（Gold Balance · Keeper · Sharp · Shadow Guard · Dawn）。"],plans:[{tag:"复制跟随",name:"自有账户",price:"4 / 6",note:"随时开启、随时暂停复制跟随。"},{tag:"复制跟随",name:"新注册账户",price:"3 / 7",note:"需先通过风险认知与适配评估。"}],eaTitle:"下载程序",eaMeta:"版本 v1.0.0 · 更新 2026-12-13 · 适用 MT4 / MT5",eaSource:"仅提供编译后的程序文件，不提供源码。",eaRisk:"风险提示：交易 EA 不保证盈利，请先在模拟账户测试，所有交易风险由您自行承担。",note:"五套组合：影卫（综合第一，PF 2.70）、守壹（PF 2.61，DD 最低）、金衡（PF 1.91，月化最高）、破晓（PF 2.39）、锐取（PF 2.17）。",caps:["1000 美元信号源账户报告（22 个月）。","另一份信号源报告。","一笔订单 OMS 生命周期。","OMS 执行细节。","2025.10–2026.7 行情表现。","一单一结五套组合海报。","不是一个程序押所有行情。","复制跟随合作模式。","注意事项与重磅数据事件清单。"],gloss:["一单一结=每笔独立平仓","吊灯追踪=移动止盈","风控线=账户最大亏损限制","复制跟随=同步交易"]},
 "zh-TW":{name:"單發子彈",tag:"不是一個按鈕，是一支系統小隊",intro:"一單一結、順勢動量突破。每天平均 2–5 單，勝率 77.67%；過去 24 個月實盤最大回撤約 18.2%，不動復月化約 9–11%。不馬丁、不網格、不過夜、不扛倉。",bullets:["一單一結，順勢動量突破","每天 2–5 單，勝率 77.67%","24 個月最大回撤約 18.2%，月化 9–11%","5K 例：首開 0.03–0.06 手 → +$12 減半 → 三級吊燈，最高 $80","ATR 動態停損 $18–24，連虧 2 單冷卻 12 小時","無馬丁、無網格、不過夜、不扛倉"],stats:[["勝率","77.67%"],["日均單數","2–5"],["最大回撤","約 18.2%"],["月化","9–11%"],["觀察期","24 個月"],["停損","ATR $18–24"]],how:["檔案 → 開啟資料夾，進入 MQL4/MQL5 → Experts，把 EA 複製進去。","導航視窗「EA交易」右鍵重新整理，把 EA 拖到 XAUUSD 圖表。","勾選「允許演算法交易/自動交易」，填入 16 位授權碼（一帳號一碼，必填）。","按需設定開倉手數、首減倉手數與六個模組開關，其餘保持預設。","面板按五個程式分行顯示各程式持倉與浮盈虧（Gold Balance · Keeper · Sharp · Shadow Guard · Dawn）。"],plans:[{tag:"複製跟隨",name:"自有帳戶",price:"4 / 6",note:"隨時開啟或暫停。"},{tag:"複製跟隨",name:"新註冊帳戶",price:"3 / 7",note:"需風險認知與適配評估。"}],eaTitle:"下載程式",eaMeta:"版本 v1.0.0 · 更新 2026-12-13 · 適用 MT4 / MT5",eaSource:"僅提供編譯後的程式檔案，不提供原始碼。",eaRisk:"風險提示：交易 EA 不保證盈利，請先在模擬帳戶測試，所有交易風險由您自行承擔。",note:"五套組合：影衛、守壹、金衡、破曉、銳取。",caps:["1000 美元信號源報告。","另一份報告。","OMS 生命週期。","OMS 細節。","2025.10–2026.7 表現。","五套組合海報。","非單一程序押行情。","複製跟隨模式。","注意事項。"],gloss:["一單一結=每筆獨立平倉","吊燈追蹤=移動止盈","風控線=最大虧損限制"]},
@@ -592,7 +678,7 @@ function specTable(p){
   return `<h2>${esc(U('specTitle'))}</h2><div class="spec-wrap"><table class="spec-table"><thead><tr>${head.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div><p class="spec-note">${esc(U('specNote'))}</p>`;
 }
 function glossTable(p){
-  const GLOSS={grid:GRID_GLOSS,me:MILLION_GLOSS,review:REVIEW_GLOSS}[p.id]||GRID_GLOSS;
+  const GLOSS={grid:GRID_GLOSS,me:MILLION_GLOSS,review:REVIEW_GLOSS,xau:XAU_GLOSS,cross:CROSS_GLOSS,nichao:NICHAO_GLOSS,bullet:BULLET_GLOSS}[p.id]||GRID_GLOSS;
   const cols=[["zh","中文"],["ko","한국어"],["ja","日本語"],["tw","繁體"],["en","EN"]];
   const rows=GLOSS.map(r=>`<tr>${cols.map(c=>`<td>${esc(r[c[0]])}</td>`).join('')}</tr>`).join('');
   return `<h2>${esc(U('glossTitle'))}</h2><div class="spec-wrap"><table class="spec-table gloss-table"><thead><tr>${cols.map(c=>`<th>${esc(c[1])}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
